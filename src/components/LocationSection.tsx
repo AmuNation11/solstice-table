@@ -56,7 +56,7 @@ export function LocationSection() {
           {/* Interactive-style Vector Map Placeholder */}
           <div className="lg:col-span-7 flex flex-col">
             <div className="relative flex-1 min-h-[340px] sm:min-h-[420px] rounded-[28px] overflow-hidden border border-[var(--color-brand-border)] bg-[#E8EEF5] shadow-sm">
-              {/* Stylized Riyadh Map SVG */}
+              {/* Stylized Doha Map SVG */}
               <svg
                 viewBox="0 0 800 520"
                 className="absolute inset-0 w-full h-full object-cover"
