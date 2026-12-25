@@ -102,7 +102,7 @@ export function ReviewsSection() {
           />
           <div className="relative max-w-xl">
             <h3 className="font-display text-2xl sm:text-3xl font-bold leading-tight">
-              تخطط لغداء أو عشاء بحري في الرياض؟ احجز طاولتك بضغطة واحدة.
+              تخطط لغداء أو عشاء خليجي في الدوحة؟ احجز طاولتك بضغطة واحدة.
             </h3>
             <p className="mt-2 text-sm sm:text-base opacity-85">
               راسلنا مباشرة عبر الواتساب لحجز جلسات العائلات أو الأفراد، أو لتجهيز طلبات الولائم مسبقاً.

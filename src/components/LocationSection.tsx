@@ -133,7 +133,7 @@ export function LocationSection() {
                   fontWeight="700"
                   fontFamily="Tajawal, sans-serif"
                 >
-                  حديقة العليا
+                  حديقة مشيرب
                 </text>
                 <text
                   x="650"
@@ -144,7 +144,7 @@ export function LocationSection() {
                   fontWeight="700"
                   fontFamily="Tajawal, sans-serif"
                 >
-                  ساحة التحلية
+                  براحة مشيرب
                 </text>
                 <text
                   x="120"
@@ -155,7 +155,7 @@ export function LocationSection() {
                   fontWeight="600"
                   fontFamily="Tajawal, sans-serif"
                 >
-                  طريق التحلية
+                  شارع الكهرباء
                 </text>
                 <text
                   x="630"
@@ -166,7 +166,7 @@ export function LocationSection() {
                   fontWeight="600"
                   fontFamily="Tajawal, sans-serif"
                 >
-                  طريق الملك فهد
+                  طريق سوق واقف
                 </text>
               </svg>
 
@@ -183,7 +183,7 @@ export function LocationSection() {
               <div className="absolute top-[44%] left-[50%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
                 <div className="mb-2 px-3.5 py-1.5 rounded-xl bg-[var(--color-brand-primary)] text-[var(--color-brand-primary-fg)] shadow-xl text-xs font-bold whitespace-nowrap flex items-center gap-1.5 border border-[var(--color-brand-accent)]/40">
                   <span>{brand.shortName}</span>
-                  <span className="text-[var(--color-brand-accent)] font-normal">· الرياض</span>
+                  <span className="text-[var(--color-brand-accent)] font-normal">· الدوحة</span>
                 </div>
                 <div className="relative flex items-center justify-center">
                   <span className="animate-pin-pulse absolute w-10 h-10 rounded-full bg-[var(--color-brand-accent)]/55" />

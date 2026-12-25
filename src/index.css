@@ -22,17 +22,17 @@
 
 :root {
   /* Fallback defaults matching src/config/siteConfig.ts before JS mounts */
-  --color-brand-primary: #0b2545;
-  --color-brand-primary-hover: #071a33;
+  --color-brand-primary: #1c1a18;
+  --color-brand-primary-hover: #11100e;
   --color-brand-primary-fg: #ffffff;
-  --color-brand-accent: #c89b3c;
-  --color-brand-accent-soft: #fbf6e8;
-  --color-brand-bg: #f7f9fc;
+  --color-brand-accent: #c8963e;
+  --color-brand-accent-soft: #f9f2e3;
+  --color-brand-bg: #f8f6f1;
   --color-brand-surface: #ffffff;
-  --color-brand-surface-alt: #eef3f8;
-  --color-brand-text: #0d1b2a;
-  --color-brand-text-muted: #516175;
-  --color-brand-border: #dce4ee;
+  --color-brand-surface-alt: #efece5;
+  --color-brand-text: #1a1816;
+  --color-brand-text-muted: #645d54;
+  --color-brand-border: #e3ddd2;
   --color-brand-whatsapp: #1fa855;
   --color-brand-whatsapp-hover: #178b45;
 }

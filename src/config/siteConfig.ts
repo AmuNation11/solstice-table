@@ -1,38 +1,22 @@
 /**
  * ============================================================================
- *  ملف الإعدادات الموحد للعلامة التجارية والقائمة — SINGLE-FILE BRAND CONFIG
- * ============================================================================
- *  عدّل هذا الملف فقط لتغيير اسم المطعم، الألوان، رقم الواتساب، الأصناف،
- *  الأسعار بالريال السعودي، التقييمات، والموقع الجغرافي.
+ *  ملف الإعدادات الموحد — مطعم سماط (Simat Restaurant · Doha, Qatar)
  * ============================================================================
  */
 
 export interface ThemeConfig {
-  /** اللون الرئيسي للعلامة (أزرق بحري عميق) */
   primary: string;
-  /** درجة أغمق عند التمرير */
   primaryHover: string;
-  /** لون النص فوق اللون الرئيسي */
   primaryForeground: string;
-  /** اللون الثانوي المميز (ذهبي أنيق) */
   accent: string;
-  /** خلفية ذهبية ناعمة للشارات */
   accentSoft: string;
-  /** خلفية الصفحة الرئيسية */
   background: string;
-  /** خلفية البطاقات والنوافذ */
   surface: string;
-  /** خلفية ثانوية هادئة */
   surfaceAlt: string;
-  /** لون النص الأساسي */
   text: string;
-  /** لون النصوص الفرعية والوصف */
   textMuted: string;
-  /** لون الحدود والفواصل */
   border: string;
-  /** لون زر الواتساب */
   whatsapp: string;
-  /** لون زر الواتساب عند التمرير */
   whatsappHover: string;
 }
 
@@ -82,7 +66,7 @@ export interface Review {
   date: string;
   text: string;
   orderedItem?: string;
-  platform: 'Google' | 'Instagram' | 'HungerStation' | 'Direct';
+  platform: 'Google' | 'Instagram' | 'Talabat' | 'Direct';
   avatarInitials: string;
 }
 
@@ -108,7 +92,6 @@ export interface SiteConfig {
   };
   theme: ThemeConfig;
   contact: {
-    /** رقم الواتساب الدولي بدون + أو مسافات */
     whatsappNumber: string;
     displayPhone: string;
     email: string;
@@ -168,86 +151,86 @@ export interface SiteConfig {
 
 export const siteConfig: SiteConfig = {
   brand: {
-    name: 'فيش فاكتورى للمأكولات البحرية',
-    englishName: 'Fish Factory Seafood Restaurant',
-    shortName: 'فيش فاكتورى',
-    tagline: 'مأكولات بحرية طازجة يومياً · الرياض',
-    subTagline: 'أسماك مشوية، جمبري جامبو، أطباق بحرية مشكلة وأرز صيادية أصيل.',
-    monogram: 'FF',
-    currencySymbol: 'ر.س',
+    name: 'مطعم سماط',
+    englishName: 'Simat Restaurant',
+    shortName: 'سماط',
+    tagline: 'مأكولات خليجية وبحرية أصيلة · الدوحة',
+    subTagline: 'مجبوس هامور، سمك صافي مشوي، أطباق بحرية خليجية وصيادية أصيلة.',
+    monogram: 'س',
+    currencySymbol: 'ر.ق',
     currencyPosition: 'suffix',
-    announcement: 'عرض الغداء البحري: خصم خاص على الطبق البحري المشكل عند الحجز عبر الواتساب',
+    announcement: 'ضيافة الغداء القطري: خصم خاص على صينية سماط البحرية عند الحجز عبر الواتساب',
     isAnnouncementEnabled: true,
   },
 
   theme: {
-    primary: '#0B2545',
-    primaryHover: '#071A33',
+    primary: '#1C1A18',
+    primaryHover: '#11100E',
     primaryForeground: '#FFFFFF',
-    accent: '#C89B3C',
-    accentSoft: '#FBF6E8',
-    background: '#F7F9FC',
+    accent: '#C8963E',
+    accentSoft: '#F9F2E3',
+    background: '#F8F6F1',
     surface: '#FFFFFF',
-    surfaceAlt: '#EEF3F8',
-    text: '#0D1B2A',
-    textMuted: '#516175',
-    border: '#DCE4EE',
+    surfaceAlt: '#EFECE5',
+    text: '#1A1816',
+    textMuted: '#645D54',
+    border: '#E3DDD2',
     whatsapp: '#1FA855',
     whatsappHover: '#178B45',
   },
 
   contact: {
-    whatsappNumber: '966551220045',
-    displayPhone: '+966 55 122 0045',
-    email: 'reservations@fishfactory.sa',
-    instagramHandle: '@fishfactory.ksa',
+    whatsappNumber: '97466664448',
+    displayPhone: '+974 6666 4448',
+    email: 'reservations@simat.qa',
+    instagramHandle: '@simat.qa',
     instagramUrl: 'https://instagram.com',
     defaultBookingMessage:
-      'السلام عليكم فيش فاكتورى للمأكولات البحرية، أرغب في حجز طاولة أو الطلب من المنيو.',
-    orderHeading: 'طلب جديد — فيش فاكتورى للمأكولات البحرية',
+      'السلام عليكم مطعم سماط، أرغب في حجز طاولة أو الطلب من المنيو.',
+    orderHeading: 'طلب جديد — مطعم سماط (الدوحة)',
     orderModes: ['استلام من الفرع', 'توصيل', 'حجز طاولة'],
   },
 
   hero: {
-    eyebrow: 'الرياض · يومياً من 12:30 ظهراً – 1:00 صباحاً',
-    headline: 'طازج من البحر',
-    highlightedWord: 'إلى مائدتك في الرياض.',
+    eyebrow: 'الدوحة، قطر · يومياً من 12:00 ظهراً – 12:30 صباحاً',
+    headline: 'أصالة المذاق الخليجي',
+    highlightedWord: 'وخيرات البحر في الدوحة.',
     description:
-      'أسماك بحر أحمر وخليج طازجة يومياً تُشوى على الفحم، جمبري جامبو بتتبيلاتنا الخاصة، وأرز صيادية أصيل — اطلب أو احجز طاولتك فوراً عبر الواتساب.',
+      'مجبوس الهامور القطري، سمك الصافي والكنعد المشوي على الفحم، وأطباق الروبيان والصيادية ببهاراتنا الخليجية الأصيلة — اطلب أو احجز طاولتك فوراً عبر الواتساب.',
     primaryCta: 'تصفح المنيو',
     secondaryCta: 'احجز عبر الواتساب',
     heroImage: '/images/hero.jpg',
-    heroImageAlt: 'سفرة فيش فاكتورى للمأكولات البحرية مع سمك مشوي وجمبري وأرز صيادية',
+    heroImageAlt: 'سفرة مطعم سماط للأطباق الخليجية والمأكولات البحرية في الدوحة',
     ratingScore: '4.9',
-    ratingCount: '1,240+ تقييم',
-    floatingCardTitle: 'صيد اليوم الطازج',
-    floatingCardSubtitle: 'ناجل، هامور، سيباس وجمبري جامبو يصل مبرداً كل صباح',
+    ratingCount: '980+ تقييم',
+    floatingCardTitle: 'طازج من خليج الدوحة',
+    floatingCardSubtitle: 'هامور، صافي، كنعد وروبيان طازج يصل يومياً',
     stats: [
       { value: '20 د', label: 'متوسط التجهيز' },
-      { value: '100%', label: 'أسماك طازجة يومياً' },
-      { value: '4.9★', label: 'تقييم الضيوف بالرياض' },
+      { value: '100%', label: 'أسماك خليجية طازجة' },
+      { value: '4.9★', label: 'تقييم الضيوف في الدوحة' },
     ],
   },
 
   trustStrip: [
     {
-      title: 'صيد يومي طازج',
-      subtitle: 'توريد صباحي من البحر الأحمر',
+      title: 'صيد الخليج اليومي',
+      subtitle: 'توريد صباحي من سوق السمك',
       icon: 'sparkles',
     },
     {
-      title: 'شوي على الفحم',
-      subtitle: 'نكهة مدخنة وتتبيلة خاصة',
+      title: 'طبخ خليجي أصيل',
+      subtitle: 'بهارات قطرية ومحمرة على أصولها',
       icon: 'flame',
     },
     {
-      title: 'تجهيز وحجز سريع',
-      subtitle: 'مباشرة عبر الواتساب بدون تطبيقات',
+      title: 'حجز وطلب فوري',
+      subtitle: 'عبر الواتساب خلال ثوانٍ',
       icon: 'clock',
     },
     {
-      title: 'جلسات عائلية راقية',
-      subtitle: 'خصوصية تامة وخدمة ضيافة سعودية',
+      title: 'مجالس وجلسات عائلية',
+      subtitle: 'ضيافة قطرية وخصوصية كاملة',
       icon: 'shield',
     },
   ],
@@ -255,318 +238,291 @@ export const siteConfig: SiteConfig = {
   categories: [
     {
       id: 'all',
-      label: 'جميع الأصناف',
-      description: 'كافة أطباق الأسماك، الجمبري، الصيادية والمقبلات',
+      label: 'جميع الأطباق',
+      description: 'كافة الأطباق الخليجية والبحرية والمقبلات',
+    },
+    {
+      id: 'gulf-mains',
+      label: 'الأطباق الخليجية',
+      description: 'مجبوس هامور، صيادية، ومرقة روبيان قطرية',
     },
     {
       id: 'platters',
-      label: 'الأطباق المشكلة',
-      description: 'تشكيلات بحرية فاخرة للأفراد والعائلات',
+      label: 'الصواني المشكلة',
+      description: 'صواني سماط البحرية للعائلات والولائم',
     },
     {
       id: 'grilled-fish',
       label: 'الأسماك المشوية',
-      description: 'سمك طازج مشوي على الفحم أو بالفرن',
+      description: 'صافي، هامور، وسيباس مشوي على الفحم',
     },
     {
       id: 'shrimp',
-      label: 'الجمبري والطواجن',
-      description: 'جمبري جامبو مشوي، مقلي أو بصلصة الزعفران',
+      label: 'الروبيان والمقبلات',
+      description: 'روبيان مشوي، كاليماري وسلطات',
     },
     {
-      id: 'rice',
-      label: 'الأرز والصيادية',
-      description: 'أرز صيادية تقليدي وأرز بالجمبري',
-    },
-    {
-      id: 'sides-drinks',
-      label: 'المقبلات والمشروبات',
-      description: 'كاليماري، سلطات بحرية وعصائر طازجة',
+      id: 'drinks',
+      label: 'المشروبات والضيافة',
+      description: 'كرك بالزعفران وعصائر طازجة',
     },
   ],
 
   items: [
     {
-      id: 'royal-seafood-platter',
-      name: 'طبق فيش فاكتورى البحري المشكل',
-      shortDescription: 'تشكيلة ملكية من فيليه السيباس، جمبري جامبو مشوي، كاليماري مقرمش وذيل استاكوزا.',
+      id: 'simat-hamour-machboos',
+      name: 'مجبوس هامور قطري فاخر',
+      shortDescription: 'أرز بسمتي بالزعفران والهيل والليمون الأسود مع فيليه هامور مقرمش وحشو بصل.',
       description:
-        'طبقنا الأشهر للمشاركة: يجمع بين فيليه سمك السيباس المشوي، 6 حبات جمبري جامبو بتتبيلة الثوم والزعفران، حلقات كاليماري مقرمشة، وذيل استاكوزا مشوي مع صلصة الزبدة بالليمون والطحينة وأرز صيادية جانبي.',
-      price: 189,
-      compareAtPrice: 220,
-      categoryId: 'platters',
-      image: '/images/seafood-platter.jpg',
-      badge: 'الأكثر طلباً',
+        'طبقنا الأشهر في الدوحة: أرز بسمتي مطهو بمرق الهامور الغني والزعفران واللومي والبهارات القطرية، يُقدّم مع قطعة هامور طازجة محمرة، حشو البصل والزبيب، والدقوس المنزلي الحار.',
+      price: 115,
+      categoryId: 'gulf-mains',
+      image: '/images/sayadeya-rice.jpg',
+      badge: 'توقيع سماط',
       featured: true,
       popular: true,
-      tags: ['للمشاركة', 'الأكثر مبيعاً'],
-      prepTime: '22 دقيقة',
+      tags: ['خليجي أصيل', 'الأكثر طلباً'],
+      prepTime: '20 دقيقة',
+      caloriesOrDuration: 'يكفي شخص واحد',
+      optionGroups: [
+        {
+          id: 'fish-prep',
+          title: 'تجهيز الهامور',
+          required: true,
+          options: [
+            { id: 'fried', label: 'هامور محمر تقليدي', priceDelta: 0 },
+            { id: 'grilled', label: 'هامور مشوي على الفحم', priceDelta: 5 },
+          ],
+        },
+        {
+          id: 'extras',
+          title: 'إضافات الضيافة',
+          multiSelect: true,
+          options: [
+            { id: 'extra-hashu', label: 'حشو بصل وزبيب إضافي', priceDelta: 10 },
+            { id: 'daqqous', label: 'دقوس ومعبوج قطري خاص', priceDelta: 8 },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'simat-gulf-platter',
+      name: 'صينية سماط البحرية الخليجية',
+      shortDescription: 'تشكيلة فاخرة من الهامور المشوي، روبيان جامبو، كاليماري، مع أرز الصيادية.',
+      description:
+        'صينية مثالية للمشاركة: تضم سمك هامور مشوي بخلطة التمر الهندي، روبيان جامبو بتتبيلة الزعفران والثوم، حلقات كاليماري، وأرز صيادية بالبصل المكرمل مع الطحينة والدقوس.',
+      price: 210,
+      compareAtPrice: 245,
+      categoryId: 'platters',
+      image: '/images/seafood-platter.jpg',
+      badge: 'الأكثر مبيعاً',
+      featured: true,
+      popular: true,
+      tags: ['للمشاركة', 'طازج يومياً'],
+      prepTime: '25 دقيقة',
       caloriesOrDuration: 'يكفي 2–3 أشخاص',
       optionGroups: [
         {
           id: 'size',
-          title: 'حجم الطبق',
+          title: 'حجم الصينية',
           required: true,
           options: [
-            { id: 'regular', label: 'ثنائي (شخصين – 3 أشخاص)', priceDelta: 0 },
-            { id: 'family', label: 'عائلي كبير (4 – 5 أشخاص)', priceDelta: 110 },
-          ],
-        },
-        {
-          id: 'addons',
-          title: 'إضافات مميزة',
-          multiSelect: true,
-          options: [
-            { id: 'extra-sayadeya', label: 'صحن أرز صيادية إضافي', priceDelta: 25 },
-            { id: 'tahini-set', label: 'تشكيلة سلطات وطحينة', priceDelta: 18 },
+            { id: 'medium', label: 'ثنائية (2–3 أشخاص)', priceDelta: 0 },
+            { id: 'majlis', label: 'صينية المجلس (4–5 أشخاص)', priceDelta: 130 },
           ],
         },
       ],
     },
     {
-      id: 'charcoal-najil-fish',
-      name: 'سمك ناجل مشوي على الفحم',
-      shortDescription: 'سمك ناجل طازج مشوي على الفحم بتتبيلة الليمون والكمون والكزبرة وزيت الزيتون.',
+      id: 'gulf-grilled-shrimp',
+      name: 'روبيان جامبو مشوي بالبهارات الخليجية',
+      shortDescription: 'روبيان جامبو مشوي مع زبدة الثوم، الكزبرة، والليمون الأسود والزعفران.',
       description:
-        'ناجل البحر الأحمر الطازج يُجهّز يومياً ويُشوى على الفحم الهادئ ليحافظ على عصارته، يُحشى بالليمون والكزبرة والثوم ويُقدّم مع صوص الطحينة والليمون المشوي.',
-      price: 135,
-      categoryId: 'grilled-fish',
-      image: '/images/grilled-fish.jpg',
-      badge: 'توصية الشيف',
-      featured: true,
-      popular: true,
-      tags: ['طازج يومياً', 'مشوي على الفحم'],
-      prepTime: '20 دقيقة',
-      caloriesOrDuration: '750 غرام تقريباً',
-      optionGroups: [
-        {
-          id: 'style',
-          title: 'طريقة التحضير',
-          required: true,
-          options: [
-            { id: 'charcoal', label: 'مشوي على الفحم (بالليمون والكمون)', priceDelta: 0 },
-            { id: 'sanjari', label: 'سنجاري بالفرن (خلطة خضار)', priceDelta: 10 },
-            { id: 'radda', label: 'مشوي بالردة على الطريقة التقليدية', priceDelta: 0 },
-          ],
-        },
-        {
-          id: 'side',
-          title: 'طبق جانبي',
-          options: [
-            { id: 'sayadeya-side', label: 'أرز صيادية جانبي', priceDelta: 22 },
-            { id: 'white-rice', label: 'أرز أبيض بالزعفران', priceDelta: 18 },
-          ],
-        },
-      ],
-    },
-    {
-      id: 'jumbo-grilled-shrimp',
-      name: 'جمبري جامبو مشوي بصلصة الزبدة والزعفران',
-      shortDescription: 'جمبري جامبو مفتوح ومشوي مع زبدة الثوم والأعشاب ولمسة زعفران فاخرة.',
-      description:
-        'جمبري جامبو طازج منظف ومفتوح الظهر، مشوي على الصاج الساخن مع زبدة الثوم، البقدونس الطازج، رشة فلفل مجروش وخيوط الزعفران، يُقدم مع الليمون المشوي وخبزنا الساخن.',
-      price: 118,
+        'روبيان خليجي طازج مفتوح الظهر، مشوي على النار مع زبدة الأعشاب والزعفران والبهارات الدافئة، يُقدّم مع الليمون المشوي وصلصة الطحينة بالليمون.',
+      price: 125,
       categoryId: 'shrimp',
       image: '/images/grilled-shrimp.jpg',
       badge: 'نكهة خاصة',
       featured: true,
       popular: true,
-      tags: ['خالي من الجلوتين', 'الأكثر مبيعاً'],
+      tags: ['خالي من الجلوتين', 'مشوي'],
       prepTime: '15 دقيقة',
-      caloriesOrDuration: '540 سعرة',
+      caloriesOrDuration: '520 سعرة',
       optionGroups: [
         {
-          id: 'prep',
-          title: 'درجة التتبيلة',
+          id: 'spice',
+          title: 'مستوى البهارات',
           required: true,
           options: [
-            { id: 'garlic-herb', label: 'زبدة الثوم والأعشاب (عادي)', priceDelta: 0 },
-            { id: 'spicy-cajun', label: 'تتبيلة بحرية حارة', priceDelta: 0 },
-            { id: 'breaded', label: 'مقلي مقرمش بصلصة الترتار', priceDelta: 0 },
-          ],
-        },
-        {
-          id: 'portion',
-          title: 'الكمية',
-          required: true,
-          options: [
-            { id: 'standard', label: 'طبق فردي (350 غرام)', priceDelta: 0 },
-            { id: 'double', label: 'حجم مزدوج (700 غرام)', priceDelta: 95 },
+            { id: 'classic', label: 'خلطة الزعفران والليمون', priceDelta: 0 },
+            { id: 'spicy', label: 'خلطة خليجية حارة', priceDelta: 0 },
           ],
         },
       ],
     },
     {
-      id: 'sayadeya-rice',
-      name: 'أرز صيادية أصيل بفيليه السمك',
-      shortDescription: 'أرز بسمتي مطهو بالبصل المكرمل والبهارات البحرية مع فيليه سمك مقرمش وصنوبر محمص.',
+      id: 'charcoal-safi-fish',
+      name: 'سمك صافي مشوي على الفحم',
+      shortDescription: 'سمك صافي خليجي طازج مشوي على الجمر بتتبيلة الكزبرة والليمون والثوم.',
       description:
-        'وصفة الصيادية الساحلية الأصيلة: أرز بسمتي طويل الحبة مطبوخ بمرق السمك الغني والبصل المكرمل والقرفة والكمون، يعلوه فيليه سمك طري محمر وبصل مقرمش وصنوبر محمص.',
-      price: 68,
-      categoryId: 'rice',
-      image: '/images/sayadeya-rice.jpg',
-      badge: 'وصفة أصيلة',
-      featured: false,
-      popular: true,
-      tags: ['تراثي', 'مشبع'],
-      prepTime: '15 دقيقة',
-      caloriesOrDuration: '680 سعرة',
-      optionGroups: [
-        {
-          id: 'protein',
-          title: 'الإضافة على الصيادية',
-          required: true,
-          options: [
-            { id: 'fillet', label: 'فيليه سمك هامور محمر', priceDelta: 0 },
-            { id: 'shrimp-top', label: 'جمبري مشوي بدل السمك', priceDelta: 15 },
-            { id: 'plain', label: 'أرز صيادية سادة (بدون سمك)', priceDelta: -36 },
-          ],
-        },
-      ],
-    },
-    {
-      id: 'grilled-seabass',
-      name: 'سمك سيباس مشوي بالليمون والأعشاب',
-      shortDescription: 'سيباس بحري كامل مشوي بصلصة زيت الزيتون والروزماري والثوم المشوي.',
-      description:
-        'سمك سيباس متوسطي طازج مشوي بإتقان لقرمشة خفيفة من الخارج ولحم أبيض ناعم من الداخل، متبل بالروزماري والزعتر البري وشرائح الليمون.',
-      price: 115,
+        'الصافي القطري الطازج يُشوى على الفحم ليحافظ على نكهته الأصيلة ويُقدّم مع الليمون والجرجير والدقوس والخبز الساخن.',
+      price: 88,
       categoryId: 'grilled-fish',
       image: '/images/grilled-fish.jpg',
-      tags: ['خفيف وصحي', 'مشوي على الفحم'],
+      tags: ['مشوي على الفحم', 'خليجي أصيل'],
       prepTime: '18 دقيقة',
-      caloriesOrDuration: '520 سعرة',
+      caloriesOrDuration: 'قطعتان صافي',
+      optionGroups: [
+        {
+          id: 'rice-side',
+          title: 'إضافة أرز',
+          options: [
+            { id: 'none', label: 'بدون أرز', priceDelta: 0 },
+            { id: 'machboos-rice', label: 'أرز مجبوس بالزعفران', priceDelta: 24 },
+            { id: 'sayadeya', label: 'أرز صيادية', priceDelta: 26 },
+          ],
+        },
+      ],
     },
     {
-      id: 'saffron-shrimp-tagine',
-      name: 'طاجن جمبري بالكريمة والزعفران',
-      shortDescription: 'طاجن فخار ساخن بقطع الجمبري، الكريمة الغنية، الزعفران والجبن الذائب.',
+      id: 'sayadeya-hamour',
+      name: 'صيادية سمك بالبصل المكرمل والصنوبر',
+      shortDescription: 'أرز صيادية داكن غني بمرق السمك والكمون مع فيليه هامور وصنوبر محمص.',
       description:
-        'جمبري طازج مطهو في طاجن فخار مع صوص الكريمة بالثوم والزعفران والفلفل الحلو، يُقدّم ساخناً مع الخبز المحمص أو الأرز الأبيض.',
-      price: 124,
-      categoryId: 'shrimp',
+        'أرز الصيادية المتقن بالبصل المكرمل والقرفة وبهار السمك، يعلوه فيليه هامور طري وبصل مقرمش وصنوبر محمص مع صلصة الطحينة.',
+      price: 78,
+      categoryId: 'gulf-mains',
+      image: '/images/sayadeya-rice.jpg',
+      tags: ['تراثي', 'مشبع'],
+      prepTime: '16 دقيقة',
+      caloriesOrDuration: '650 سعرة',
+    },
+    {
+      id: 'qatari-shrimp-marqa',
+      name: 'مرقة روبيان قطرية مع أرز أبيض',
+      shortDescription: 'مرقة روبيان تقليدية بالطماطم واللومي والكزبرة تُقدّم مع أرز بسمتي أبيض.',
+      description:
+        'وصفة منزلية دافئة من الروبيان المطبوخ في صلصة الطماطم واللومي العماني والثوم والكزبرة، تُقدّم مع أرز بسمتي بالهيل.',
+      price: 92,
+      categoryId: 'gulf-mains',
       image: '/images/grilled-shrimp.jpg',
-      badge: 'جديد',
-      tags: ['طاجن فخار', 'ساخن'],
+      badge: 'تراثي',
+      tags: ['خليجي أصيل', 'ساخن'],
       prepTime: '18 دقيقة',
-      caloriesOrDuration: '610 سعرة',
+      caloriesOrDuration: '590 سعرة',
     },
     {
-      id: 'family-feast-box',
-      name: 'وليمة فيش فاكتورى العائلية (4 أشخاص)',
-      shortDescription: '2 سمك مشوي + كيلو جمبري مشكل + طبق صيادية عائلي + كاليماري وسلطات.',
+      id: 'crispy-calamari-doha',
+      name: 'حلقات كاليماري مقرمشة مع صوص الطحينة',
+      shortDescription: 'حبار طازج مقرمش ببهار الليمون يُقدّم مع صوص الترتار والطحينة.',
       description:
-        'مجموعة الضيافة الكاملة للمناسبات والعزائم: سمكتان مشويتان على الفحم، تشكيلة جمبري مشوي ومقلي، صحن كبير أرز صيادية، حلقات كاليماري، طحينة، حمر، وسلطة جرجير.',
-      price: 395,
-      compareAtPrice: 465,
-      categoryId: 'platters',
-      image: '/images/hero.jpg',
-      badge: 'وفر 70 ر.س',
-      tags: ['للمشاركة', 'عائلي'],
-      prepTime: '30 دقيقة',
-      caloriesOrDuration: 'يكفي 4–5 أشخاص',
-    },
-    {
-      id: 'crispy-calamari',
-      name: 'حلقات كاليماري مقرمشة مع صوص الترتار',
-      shortDescription: 'كاليماري طازج بتغليفة ذهبية خفيفة مع صوص الترتار والطحينة والليمون.',
-      description:
-        'حلقات حبار طازجة متبلة ومقلية حتى القرمشة الذهبية، تُقدّم ساخنة مع صوص الترتار المنزلي وطحينة بالليمون.',
-      price: 54,
-      categoryId: 'sides-drinks',
+        'مقبلات بحرية ساخنة ومقرمشة محضّرة يومياً، مثالية لبداية الغداء أو العشاء.',
+      price: 52,
+      categoryId: 'shrimp',
       image: '/images/seafood-platter.jpg',
       tags: ['مقبلات', 'مقرمش'],
       prepTime: '10 دقائق',
-      caloriesOrDuration: '390 سعرة',
+      caloriesOrDuration: '380 سعرة',
     },
     {
-      id: 'lemon-mint-cooler',
-      name: 'عصير ليمون بالنعناع المثلج',
-      shortDescription: 'ليمون أصفر طازج مع أوراق النعناع الأخضر وثلج مجروش — منعش مع المأكولات البحرية.',
+      id: 'saffron-karak-mint',
+      name: 'ليمون بالنعناع أو كرك سماط بالزعفران',
+      shortDescription: 'اختر عصير الليمون بالنعناع المنعش أو إبريق كرك سماط بالهيل والزعفران.',
       description:
-        'مشروبنا المنعش المحضّر فور الطلب من عصير الليمون الطبيعي وأوراق النعناع الطازجة، مثالي لموازنة نكهات المشويات البحرية.',
-      price: 22,
-      categoryId: 'sides-drinks',
+        'مشروبات الضيافة المحضّرة طازجاً لمرافقة وجبتك أو الاستمتاع بها بعد الغداء.',
+      price: 24,
+      categoryId: 'drinks',
       image: '/images/hero.jpg',
-      tags: ['طازج', 'نباتي'],
-      prepTime: '4 دقائق',
-      caloriesOrDuration: '110 سعرة',
+      tags: ['ضيافة', 'طازج'],
+      prepTime: '5 دقائق',
+      caloriesOrDuration: 'تقديم فردي',
+      optionGroups: [
+        {
+          id: 'drink-choice',
+          title: 'اختيار المشروب',
+          required: true,
+          options: [
+            { id: 'lemon-mint', label: 'عصير ليمون بالنعناع المثلج', priceDelta: 0 },
+            { id: 'saffron-karak', label: 'كرك سماط بالزعفران والهيل', priceDelta: 2 },
+          ],
+        },
+      ],
     },
   ],
 
   reviewsSection: {
-    eyebrow: 'آراء ضيوفنا في الرياض',
-    title: 'تقييم 4.9 نجوم من أكثر من 1,240 ضيفاً',
+    eyebrow: 'آراء ضيوفنا في الدوحة',
+    title: 'تقييم 4.9 نجوم من أكثر من 980 ضيفاً',
     subtitle:
-      'نحرص على جودة الصيد اليومي وسرعة الضيافة في كل طلب داخلي أو خارجي.',
+      'نفتخر بتقديم الضيافة القطرية الأصيلة والمأكولات البحرية الطازجة لضيوفنا في الدوحة.',
     averageRating: '4.9',
-    totalReviews: '1,240',
+    totalReviews: '980',
     ctaLabel: 'احجز طاولتك الآن',
     items: [
       {
         id: 'r1',
-        author: 'عبدالله القحطاني',
-        role: 'ضيف دائم · الرياض',
+        author: 'جاسم الكواري',
+        role: 'ضيف دائم · الدوحة',
         rating: 5,
         date: 'قبل يومين',
-        text: 'الناجل المشوي على الفحم وأرز الصيادية لا يعلى عليهما في الرياض. حجزت الطاولة عبر الواتساب في ثوانٍ وكان الاستقبال راقياً والأسماك طازجة جداً.',
-        orderedItem: 'سمك ناجل مشوي على الفحم',
+        text: 'مجبوس الهامور في سماط يذكّرك بطبخ البيت الأصيل. حجزت مجلس العائلة عبر الواتساب قبل وصولنا وكان كل شيء جاهزاً وساخناً.',
+        orderedItem: 'مجبوس هامور قطري فاخر',
         platform: 'Google',
-        avatarInitials: 'ع ق',
+        avatarInitials: 'ج ك',
       },
       {
         id: 'r2',
-        author: 'سارة الدوسري',
+        author: 'مريم السليطي',
         role: 'تقييم موثق',
         rating: 5,
         date: 'قبل أسبوع',
-        text: 'طلبنا الطبق البحري المشكل للعائلة، التقديم فاخر، الجمبري الجامبو متبل بإتقان والكاليماري مقرمش والخدمة سريعة سواء في المطعم أو الاستلام.',
-        orderedItem: 'طبق فيش فاكتورى البحري المشكل',
+        text: 'صينية سماط البحرية ممتازة جداً للمشاركة، الصافي والروبيان طازجان والخدمة راقية وهادئة في مشيرب.',
+        orderedItem: 'صينية سماط البحرية الخليجية',
         platform: 'Google',
-        avatarInitials: 'س د',
+        avatarInitials: 'م س',
       },
       {
         id: 'r3',
-        author: 'فيصل العتيبي',
+        author: 'حمد المهندي',
         role: 'مرشد محلي',
         rating: 5,
         date: 'قبل أسبوعين',
-        text: 'من أفضل مطاعم المأكولات البحرية في العليا. النظافة ممتازة، الأسعار عادلة مقارنة بالجودة، والطلب عبر الواتساب مريح وسريع جداً.',
-        orderedItem: 'جمبري جامبو مشوي بصلصة الزبدة والزعفران',
+        text: 'النظافة والاهتمام بالتفاصيل رائعة، والطلب عبر الواتساب يوفر وقتاً كبيراً عند الاستلام من الفرع.',
+        orderedItem: 'روبيان جامبو مشوي بالبهارات الخليجية',
         platform: 'Instagram',
-        avatarInitials: 'ف ع',
+        avatarInitials: 'ح م',
       },
     ],
   },
 
   location: {
-    eyebrow: 'موقعنا في الرياض',
-    title: 'تفضل بزيارتنا في حي العليا — طريق التحلية',
-    addressLine1: 'طريق الأمير محمد بن عبدالعزيز (التحلية)، حي العليا',
-    addressLine2: 'الرياض 12241، المملكة العربية السعودية',
-    neighborhood: 'حي العليا · الرياض',
-    landmark: 'بجوار مركز التحلية التجاري، مدخل مخصص للعائلات والأفراد',
-    parkingNote: 'مواقف سيارات مجانية أمام المطعم + خدمة صف السيارات مساءً',
-    mapQueryUrl: 'https://maps.google.com/?q=Al+Olaya+Tahlia+Street+Riyadh+Saudi+Arabia',
-    coordinatesLabel: '24.6967° N · 46.6852° E',
+    eyebrow: 'موقعنا في الدوحة',
+    title: 'تفضل بزيارتنا في مشيرب قلب الدوحة',
+    addressLine1: 'شارع الكهرباء، مشيرب قلب الدوحة',
+    addressLine2: 'الدوحة، دولة قطر',
+    neighborhood: 'مشيرب قلب الدوحة',
+    landmark: 'بالقرب من براحة مشيرب وسوق واقف',
+    parkingNote: 'مواقف سفلية مجانية في مشيرب + خدمة صف السيارات',
+    mapQueryUrl: 'https://maps.google.com/?q=Msheireb+Downtown+Doha+Qatar',
+    coordinatesLabel: '25.2854° N · 51.5264° E',
     openLabel: 'مفتوح الآن',
     closedLabel: 'مغلق الآن',
-    serviceRadius: 'توصيل مبرد وساخن لجميع أحياء شمال ووسط الرياض',
+    serviceRadius: 'توصيل ساخن لجميع مناطق الدوحة، الوكرة واللؤلؤة',
     hours: [
-      { day: 'السبت', shortDay: 'سبت', hours: '12:30 ظهراً – 1:00 صباحاً' },
-      { day: 'الأحد', shortDay: 'أحد', hours: '12:30 ظهراً – 12:30 صباحاً' },
-      { day: 'الإثنين', shortDay: 'إثنين', hours: '12:30 ظهراً – 12:30 صباحاً' },
-      { day: 'الثلاثاء', shortDay: 'ثلاثاء', hours: '12:30 ظهراً – 12:30 صباحاً' },
-      { day: 'الأربعاء', shortDay: 'أربعاء', hours: '12:30 ظهراً – 1:00 صباحاً' },
-      { day: 'الخميس', shortDay: 'خميس', hours: '12:30 ظهراً – 2:00 صباحاً' },
-      { day: 'الجمعة', shortDay: 'جمعة', hours: '1:00 ظهراً – 2:00 صباحاً' },
+      { day: 'السبت', shortDay: 'سبت', hours: '12:00 ظهراً – 12:30 صباحاً' },
+      { day: 'الأحد', shortDay: 'أحد', hours: '12:00 ظهراً – 12:00 منتصف الليل' },
+      { day: 'الإثنين', shortDay: 'إثنين', hours: '12:00 ظهراً – 12:00 منتصف الليل' },
+      { day: 'الثلاثاء', shortDay: 'ثلاثاء', hours: '12:00 ظهراً – 12:00 منتصف الليل' },
+      { day: 'الأربعاء', shortDay: 'أربعاء', hours: '12:00 ظهراً – 12:30 صباحاً' },
+      { day: 'الخميس', shortDay: 'خميس', hours: '12:00 ظهراً – 1:30 صباحاً' },
+      { day: 'الجمعة', shortDay: 'جمعة', hours: '1:00 ظهراً – 1:30 صباحاً' },
     ],
   },
 
   footer: {
     blurb:
-      'فيش فاكتورى للمأكولات البحرية — وجهتك في الرياض للاستمتاع بأجود الأسماك الطازجة، الجمبري المشوي، وأرز الصيادية الأصيل مع حجز وطلب فوري عبر الواتساب.',
-    copyrightOwner: 'فيش فاكتورى للمأكولات البحرية · Fish Factory Seafood',
+      'مطعم سماط — وجهتكم في الدوحة للاستمتاع بأشهى المأكولات الخليجية والأسماك الطازجة مع حجز وطلب فوري عبر الواتساب.',
+    copyrightOwner: 'مطعم سماط · Simat Restaurant Doha',
   },
 };
 

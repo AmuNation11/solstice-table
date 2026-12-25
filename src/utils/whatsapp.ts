@@ -41,7 +41,7 @@ export function buildOrderWhatsAppUrl(params: {
   if (detail.trim()) {
     const label =
       mode === 'توصيل'
-        ? 'العنوان في الرياض'
+        ? 'العنوان في الدوحة'
         : mode === 'حجز طاولة'
           ? 'موعد الحجز وعدد الأشخاص'
           : 'وقت الاستلام';
