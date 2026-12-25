@@ -58,7 +58,7 @@ export function App() {
       return [...prev, { key, item, quantity, selectedOptions, note, unitPrice }];
     });
 
-    showToast(`Added ${item.name}`);
+    showToast(`تمت إضافة ${item.name}`);
   };
 
   const quickAdd = (item: CatalogItem) => {

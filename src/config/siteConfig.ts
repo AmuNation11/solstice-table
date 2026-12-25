@@ -1,42 +1,38 @@
 /**
  * ============================================================================
- *  SINGLE-FILE BRAND & CONTENT CONFIGURATION
+ *  ملف الإعدادات الموحد للعلامة التجارية والقائمة — SINGLE-FILE BRAND CONFIG
  * ============================================================================
- *  Edit THIS file alone to rebrand the entire landing page & digital catalog.
- *  Changes to `brand.name`, `theme` hex colors, `contact.whatsappNumber`,
- *  `categories`, `items`, `reviews`, and `location` propagate everywhere.
- *
- *  Works seamlessly for cafés, restaurants, bakeries, salons, spas,
- *  clinics, fitness studios, or boutique retail shops.
+ *  عدّل هذا الملف فقط لتغيير اسم المطعم، الألوان، رقم الواتساب، الأصناف،
+ *  الأسعار بالريال السعودي، التقييمات، والموقع الجغرافي.
  * ============================================================================
  */
 
 export interface ThemeConfig {
-  /** Main brand color (buttons, active tabs, badges, dark surfaces) */
+  /** اللون الرئيسي للعلامة (أزرق بحري عميق) */
   primary: string;
-  /** Darker/pressed shade for primary hover states */
+  /** درجة أغمق عند التمرير */
   primaryHover: string;
-  /** Foreground text color displayed on top of `primary` */
+  /** لون النص فوق اللون الرئيسي */
   primaryForeground: string;
-  /** Secondary highlight color (ratings, sale tags, subtle callouts) */
+  /** اللون الثانوي المميز (ذهبي أنيق) */
   accent: string;
-  /** Soft tint of accent for subtle pills & highlights */
+  /** خلفية ذهبية ناعمة للشارات */
   accentSoft: string;
-  /** Page canvas background */
+  /** خلفية الصفحة الرئيسية */
   background: string;
-  /** Card & modal background */
+  /** خلفية البطاقات والنوافذ */
   surface: string;
-  /** Secondary warm surface (chips, footer bands, inputs) */
+  /** خلفية ثانوية هادئة */
   surfaceAlt: string;
-  /** Primary body & heading ink */
+  /** لون النص الأساسي */
   text: string;
-  /** Secondary/muted descriptions & metadata */
+  /** لون النصوص الفرعية والوصف */
   textMuted: string;
-  /** Subtle borders & dividers */
+  /** لون الحدود والفواصل */
   border: string;
-  /** WhatsApp CTA brand color */
+  /** لون زر الواتساب */
   whatsapp: string;
-  /** WhatsApp CTA hover color */
+  /** لون زر الواتساب عند التمرير */
   whatsappHover: string;
 }
 
@@ -66,7 +62,7 @@ export interface CatalogItem {
   badge?: string;
   featured?: boolean;
   popular?: boolean;
-  tags: string[]; // e.g., ['Vegetarian', 'Signature', 'New', 'Gluten-Free']
+  tags: string[];
   prepTime?: string;
   caloriesOrDuration?: string;
   optionGroups?: ItemOptionGroup[];
@@ -76,7 +72,6 @@ export interface Category {
   id: string;
   label: string;
   description: string;
-  emoji?: string;
 }
 
 export interface Review {
@@ -87,7 +82,7 @@ export interface Review {
   date: string;
   text: string;
   orderedItem?: string;
-  platform: 'Google' | 'Instagram' | 'Yelp' | 'Direct';
+  platform: 'Google' | 'Instagram' | 'HungerStation' | 'Direct';
   avatarInitials: string;
 }
 
@@ -101,6 +96,7 @@ export interface BusinessHour {
 export interface SiteConfig {
   brand: {
     name: string;
+    englishName: string;
     shortName: string;
     tagline: string;
     subTagline: string;
@@ -112,7 +108,7 @@ export interface SiteConfig {
   };
   theme: ThemeConfig;
   contact: {
-    /** International digits only, no "+" or spaces (e.g., "15551234567") */
+    /** رقم الواتساب الدولي بدون + أو مسافات */
     whatsappNumber: string;
     displayPhone: string;
     email: string;
@@ -120,7 +116,7 @@ export interface SiteConfig {
     instagramUrl: string;
     defaultBookingMessage: string;
     orderHeading: string;
-    orderModes: Array<'Pickup' | 'Delivery' | 'Dine-In'>;
+    orderModes: Array<'استلام من الفرع' | 'توصيل' | 'حجز طاولة'>;
   };
   hero: {
     eyebrow: string;
@@ -159,11 +155,10 @@ export interface SiteConfig {
     parkingNote: string;
     mapQueryUrl: string;
     coordinatesLabel: string;
-    hours: BusinessHour[];
-    /** Current open status copy shown on badges */
     openLabel: string;
     closedLabel: string;
     serviceRadius: string;
+    hours: BusinessHour[];
   };
   footer: {
     blurb: string;
@@ -171,99 +166,88 @@ export interface SiteConfig {
   };
 }
 
-/**
- * ----------------------------------------------------------------------------
- *  QUICK COLOR PRESETS (copy any block into `theme` below to instantly restyle)
- * ----------------------------------------------------------------------------
- *  Botanical Bistro (default): primary #1A3C34, accent #C85A32, bg #FAF7F2
- *  Velvet Espresso Café:       primary #2C1E18, accent #B87B3B, bg #FBF8F4
- *  Coastal Med Kitchen:        primary #16425B, accent #D96B43, bg #F6F8F9
- *  Boutique Wellness Spa:      primary #3F4A3C, accent #B5836B, bg #F9F6F3
- *  Modern Dental / Studio:     primary #111827, accent #0F766E, bg #F8FAFC
- * ----------------------------------------------------------------------------
- */
-
 export const siteConfig: SiteConfig = {
   brand: {
-    name: 'Solstice Table',
-    shortName: 'Solstice',
-    tagline: 'Artisan Kitchen & Coffee Bar',
-    subTagline: 'Seasonal plates, laminated pastries & single-origin pours crafted fresh daily.',
-    monogram: 'ST',
-    currencySymbol: '$',
-    currencyPosition: 'prefix',
-    announcement: 'Morning pastry box: 20% off pre-orders placed via WhatsApp before 11 AM',
+    name: 'فيش فاكتورى للمأكولات البحرية',
+    englishName: 'Fish Factory Seafood Restaurant',
+    shortName: 'فيش فاكتورى',
+    tagline: 'مأكولات بحرية طازجة يومياً · الرياض',
+    subTagline: 'أسماك مشوية، جمبري جامبو، أطباق بحرية مشكلة وأرز صيادية أصيل.',
+    monogram: 'FF',
+    currencySymbol: 'ر.س',
+    currencyPosition: 'suffix',
+    announcement: 'عرض الغداء البحري: خصم خاص على الطبق البحري المشكل عند الحجز عبر الواتساب',
     isAnnouncementEnabled: true,
   },
 
   theme: {
-    primary: '#1A3C34',
-    primaryHover: '#132C26',
+    primary: '#0B2545',
+    primaryHover: '#071A33',
     primaryForeground: '#FFFFFF',
-    accent: '#C85A32',
-    accentSoft: '#F8EAE4',
-    background: '#FAF7F2',
+    accent: '#C89B3C',
+    accentSoft: '#FBF6E8',
+    background: '#F7F9FC',
     surface: '#FFFFFF',
-    surfaceAlt: '#F1ECE3',
-    text: '#1B1815',
-    textMuted: '#655D54',
-    border: '#E4DDD2',
+    surfaceAlt: '#EEF3F8',
+    text: '#0D1B2A',
+    textMuted: '#516175',
+    border: '#DCE4EE',
     whatsapp: '#1FA855',
     whatsappHover: '#178B45',
   },
 
   contact: {
-    whatsappNumber: '15552345678',
-    displayPhone: '+1 (555) 234-5678',
-    email: 'hello@solsticetable.example',
-    instagramHandle: '@solsticetable',
+    whatsappNumber: '966551220045',
+    displayPhone: '+966 55 122 0045',
+    email: 'reservations@fishfactory.sa',
+    instagramHandle: '@fishfactory.ksa',
     instagramUrl: 'https://instagram.com',
     defaultBookingMessage:
-      'Hi Solstice Table! I would like to reserve a table or ask about today’s menu.',
-    orderHeading: 'New Order — Solstice Table',
-    orderModes: ['Pickup', 'Delivery', 'Dine-In'],
+      'السلام عليكم فيش فاكتورى للمأكولات البحرية، أرغب في حجز طاولة أو الطلب من المنيو.',
+    orderHeading: 'طلب جديد — فيش فاكتورى للمأكولات البحرية',
+    orderModes: ['استلام من الفرع', 'توصيل', 'حجز طاولة'],
   },
 
   hero: {
-    eyebrow: 'Open Daily · 7:30 AM – 9:00 PM',
-    headline: 'Slow mornings,',
-    highlightedWord: 'unforgettable plates.',
+    eyebrow: 'الرياض · يومياً من 12:30 ظهراً – 1:00 صباحاً',
+    headline: 'طازج من البحر',
+    highlightedWord: 'إلى مائدتك في الرياض.',
     description:
-      'Hand-shaped sourdough, chef-led seasonal bowls, and spiced specialty coffee — order ahead or book your table in seconds on WhatsApp.',
-    primaryCta: 'Explore the Menu',
-    secondaryCta: 'Book on WhatsApp',
+      'أسماك بحر أحمر وخليج طازجة يومياً تُشوى على الفحم، جمبري جامبو بتتبيلاتنا الخاصة، وأرز صيادية أصيل — اطلب أو احجز طاولتك فوراً عبر الواتساب.',
+    primaryCta: 'تصفح المنيو',
+    secondaryCta: 'احجز عبر الواتساب',
     heroImage: '/images/hero.jpg',
-    heroImageAlt: 'Sunlit spread of artisan shakshuka, sourdough tartine, and latte art on travertine',
+    heroImageAlt: 'سفرة فيش فاكتورى للمأكولات البحرية مع سمك مشوي وجمبري وأرز صيادية',
     ratingScore: '4.9',
-    ratingCount: '840+ reviews',
-    floatingCardTitle: 'Fresh out of the oven',
-    floatingCardSubtitle: 'Pistachio croissants baked at 7:30 AM & 11:00 AM',
+    ratingCount: '1,240+ تقييم',
+    floatingCardTitle: 'صيد اليوم الطازج',
+    floatingCardSubtitle: 'ناجل، هامور، سيباس وجمبري جامبو يصل مبرداً كل صباح',
     stats: [
-      { value: '15 min', label: 'Avg. pickup prep' },
-      { value: '100%', label: 'Organic local flour' },
-      { value: '4.9★', label: 'Guest satisfaction' },
+      { value: '20 د', label: 'متوسط التجهيز' },
+      { value: '100%', label: 'أسماك طازجة يومياً' },
+      { value: '4.9★', label: 'تقييم الضيوف بالرياض' },
     ],
   },
 
   trustStrip: [
     {
-      title: 'Baked every morning',
-      subtitle: '48-hour fermented dough',
-      icon: 'flame',
-    },
-    {
-      title: 'Express pickup',
-      subtitle: 'Ready in 12–18 minutes',
-      icon: 'clock',
-    },
-    {
-      title: 'WhatsApp concierge',
-      subtitle: 'Zero app fees or logins',
+      title: 'صيد يومي طازج',
+      subtitle: 'توريد صباحي من البحر الأحمر',
       icon: 'sparkles',
     },
     {
-      title: 'Dietary friendly',
-      subtitle: 'Vegan & GF options daily',
+      title: 'شوي على الفحم',
+      subtitle: 'نكهة مدخنة وتتبيلة خاصة',
+      icon: 'flame',
+    },
+    {
+      title: 'تجهيز وحجز سريع',
+      subtitle: 'مباشرة عبر الواتساب بدون تطبيقات',
+      icon: 'clock',
+    },
+    {
+      title: 'جلسات عائلية راقية',
+      subtitle: 'خصوصية تامة وخدمة ضيافة سعودية',
       icon: 'shield',
     },
   ],
@@ -271,382 +255,321 @@ export const siteConfig: SiteConfig = {
   categories: [
     {
       id: 'all',
-      label: 'All Items',
-      description: 'Every signature plate, pastry, and specialty pour',
+      label: 'جميع الأصناف',
+      description: 'كافة أطباق الأسماك، الجمبري، الصيادية والمقبلات',
     },
     {
-      id: 'brunch',
-      label: 'All-Day Brunch',
-      description: 'Savory skillets & sourdough tartines',
+      id: 'platters',
+      label: 'الأطباق المشكلة',
+      description: 'تشكيلات بحرية فاخرة للأفراد والعائلات',
     },
     {
-      id: 'bowls',
-      label: 'Harvest Bowls',
-      description: 'Seasonal mains packed with vibrant flavor',
+      id: 'grilled-fish',
+      label: 'الأسماك المشوية',
+      description: 'سمك طازج مشوي على الفحم أو بالفرن',
     },
     {
-      id: 'bakery',
-      label: 'Artisan Bakery',
-      description: 'Laminated viennoiserie & sweet bakes',
+      id: 'shrimp',
+      label: 'الجمبري والطواجن',
+      description: 'جمبري جامبو مشوي، مقلي أو بصلصة الزعفران',
     },
     {
-      id: 'coffee',
-      label: 'Coffee & Elixirs',
-      description: 'Single-origin espresso & house botanicals',
+      id: 'rice',
+      label: 'الأرز والصيادية',
+      description: 'أرز صيادية تقليدي وأرز بالجمبري',
     },
     {
-      id: 'catering',
-      label: 'Boxes & Table Sets',
-      description: 'Curated bundles for gatherings & gifting',
+      id: 'sides-drinks',
+      label: 'المقبلات والمشروبات',
+      description: 'كاليماري، سلطات بحرية وعصائر طازجة',
     },
   ],
 
   items: [
     {
-      id: 'truffle-mushroom-tartine',
-      name: 'Wild Mushroom & Truffle Tartine',
-      shortDescription: 'Roasted chanterelles, whipped ricotta, thyme & aged olive oil on country sourdough.',
+      id: 'royal-seafood-platter',
+      name: 'طبق فيش فاكتورى البحري المشكل',
+      shortDescription: 'تشكيلة ملكية من فيليه السيباس، جمبري جامبو مشوي، كاليماري مقرمش وذيل استاكوزا.',
       description:
-        'Thick-cut hearth sourdough toasted until golden, generously spread with lemon-whipped sheep milk ricotta, topped with charred wild mushrooms, black truffle drizzle, crispy sage, and flaky sea salt.',
-      price: 16.5,
-      categoryId: 'brunch',
-      image: '/images/featured-truffle-tartine.jpg',
-      badge: 'Chef Signature',
+        'طبقنا الأشهر للمشاركة: يجمع بين فيليه سمك السيباس المشوي، 6 حبات جمبري جامبو بتتبيلة الثوم والزعفران، حلقات كاليماري مقرمشة، وذيل استاكوزا مشوي مع صلصة الزبدة بالليمون والطحينة وأرز صيادية جانبي.',
+      price: 189,
+      compareAtPrice: 220,
+      categoryId: 'platters',
+      image: '/images/seafood-platter.jpg',
+      badge: 'الأكثر طلباً',
       featured: true,
       popular: true,
-      tags: ['Vegetarian', 'Signature'],
-      prepTime: '12 min',
-      caloriesOrDuration: '520 kcal',
+      tags: ['للمشاركة', 'الأكثر مبيعاً'],
+      prepTime: '22 دقيقة',
+      caloriesOrDuration: 'يكفي 2–3 أشخاص',
       optionGroups: [
         {
-          id: 'bread',
-          title: 'Bread Choice',
+          id: 'size',
+          title: 'حجم الطبق',
           required: true,
           options: [
-            { id: 'sourdough', label: 'Country Sourdough', priceDelta: 0 },
-            { id: 'seeded-gf', label: 'Seeded Gluten-Free Loaf', priceDelta: 2.5 },
-          ],
-        },
-        {
-          id: 'extras',
-          title: 'Add Extras',
-          multiSelect: true,
-          options: [
-            { id: 'poached-egg', label: 'Organic Poached Egg', priceDelta: 3 },
-            { id: 'avocado', label: 'Charred Avocado Half', priceDelta: 3.5 },
-            { id: 'burrata', label: 'Fresh Pugliese Burrata', priceDelta: 5 },
-          ],
-        },
-      ],
-    },
-    {
-      id: 'pistachio-rose-croissant',
-      name: 'Roasted Pistachio Cream Croissant',
-      shortDescription: '27-layer butter croissant filled with velvet Sicilian pistachio cream & crushed nuts.',
-      description:
-        'Hand-laminated French butter croissant baked to a deep caramelized crunch and piped to order with house-ground roasted pistachio diplomat cream, a whisper of orange blossom, and toasted Bronte pistachios.',
-      price: 7.5,
-      compareAtPrice: 8.5,
-      categoryId: 'bakery',
-      image: '/images/featured-pistachio-croissant.jpg',
-      badge: 'Most Ordered',
-      featured: true,
-      popular: true,
-      tags: ['Vegetarian', 'Baked Daily'],
-      prepTime: 'Ready now',
-      caloriesOrDuration: '410 kcal',
-      optionGroups: [
-        {
-          id: 'box',
-          title: 'Serving Size',
-          required: true,
-          options: [
-            { id: 'single', label: 'Single Pastry', priceDelta: 0 },
-            { id: 'pair', label: 'Gift Box of 2', priceDelta: 6.5 },
-            { id: 'box-4', label: 'Morning Box of 4', priceDelta: 18.5 },
-          ],
-        },
-        {
-          id: 'warm',
-          title: 'Finish',
-          options: [
-            { id: 'warmed', label: 'Lightly Warmed', priceDelta: 0 },
-            { id: 'room-temp', label: 'Boxed Room Temperature', priceDelta: 0 },
-          ],
-        },
-      ],
-    },
-    {
-      id: 'harissa-salmon-bowl',
-      name: 'Spiced Salmon Harvest Bowl',
-      shortDescription: 'Crispy harissa-glazed salmon, charred avocado, heirloom carrots, quinoa & lemon tahini.',
-      description:
-        'Wild-caught salmon seared with smoky rose harissa over tri-color quinoa, maple-roasted heirloom carrots, pickled shallots, cucumber ribbons, fresh herbs, toasted pepitas, and silky Meyer lemon tahini.',
-      price: 21.0,
-      categoryId: 'bowls',
-      image: '/images/featured-signature-bowl.jpg',
-      badge: 'High Protein',
-      featured: true,
-      popular: true,
-      tags: ['Gluten-Free', 'Signature'],
-      prepTime: '15 min',
-      caloriesOrDuration: '640 kcal',
-      optionGroups: [
-        {
-          id: 'base',
-          title: 'Base Choice',
-          required: true,
-          options: [
-            { id: 'quinoa', label: 'Tri-Color Quinoa', priceDelta: 0 },
-            { id: 'farro', label: 'Warm Herb Farro', priceDelta: 0 },
-            { id: 'greens', label: 'Crisp Market Greens', priceDelta: 0 },
+            { id: 'regular', label: 'ثنائي (شخصين – 3 أشخاص)', priceDelta: 0 },
+            { id: 'family', label: 'عائلي كبير (4 – 5 أشخاص)', priceDelta: 110 },
           ],
         },
         {
           id: 'addons',
-          title: 'Boost Your Bowl',
+          title: 'إضافات مميزة',
           multiSelect: true,
           options: [
-            { id: 'extra-salmon', label: 'Double Salmon Fillet', priceDelta: 8 },
-            { id: 'halloumi', label: 'Grilled Halloumi', priceDelta: 4.5 },
-            { id: 'extra-tahini', label: 'Extra Lemon Tahini Side', priceDelta: 1.5 },
+            { id: 'extra-sayadeya', label: 'صحن أرز صيادية إضافي', priceDelta: 25 },
+            { id: 'tahini-set', label: 'تشكيلة سلطات وطحينة', priceDelta: 18 },
           ],
         },
       ],
     },
     {
-      id: 'skillet-shakshuka',
-      name: 'Cast-Iron Ember Shakshuka',
-      shortDescription: 'Slow-simmered spiced tomato & pepper skillet, poached eggs, feta & grilled sourdough.',
+      id: 'charcoal-najil-fish',
+      name: 'سمك ناجل مشوي على الفحم',
+      shortDescription: 'سمك ناجل طازج مشوي على الفحم بتتبيلة الليمون والكمون والكزبرة وزيت الزيتون.',
       description:
-        'Our signature weekend favorite served every single day: heirloom San Marzano tomatoes simmered with roasted bell peppers, smoked paprika, and cumin, topped with two pasture-raised eggs, sheep feta, cilantro, and charred country bread.',
-      price: 18.0,
-      categoryId: 'brunch',
-      image: '/images/featured-shakshuka.jpg',
-      badge: 'House Favorite',
+        'ناجل البحر الأحمر الطازج يُجهّز يومياً ويُشوى على الفحم الهادئ ليحافظ على عصارته، يُحشى بالليمون والكزبرة والثوم ويُقدّم مع صوص الطحينة والليمون المشوي.',
+      price: 135,
+      categoryId: 'grilled-fish',
+      image: '/images/grilled-fish.jpg',
+      badge: 'توصية الشيف',
+      featured: true,
+      popular: true,
+      tags: ['طازج يومياً', 'مشوي على الفحم'],
+      prepTime: '20 دقيقة',
+      caloriesOrDuration: '750 غرام تقريباً',
+      optionGroups: [
+        {
+          id: 'style',
+          title: 'طريقة التحضير',
+          required: true,
+          options: [
+            { id: 'charcoal', label: 'مشوي على الفحم (بالليمون والكمون)', priceDelta: 0 },
+            { id: 'sanjari', label: 'سنجاري بالفرن (خلطة خضار)', priceDelta: 10 },
+            { id: 'radda', label: 'مشوي بالردة على الطريقة التقليدية', priceDelta: 0 },
+          ],
+        },
+        {
+          id: 'side',
+          title: 'طبق جانبي',
+          options: [
+            { id: 'sayadeya-side', label: 'أرز صيادية جانبي', priceDelta: 22 },
+            { id: 'white-rice', label: 'أرز أبيض بالزعفران', priceDelta: 18 },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'jumbo-grilled-shrimp',
+      name: 'جمبري جامبو مشوي بصلصة الزبدة والزعفران',
+      shortDescription: 'جمبري جامبو مفتوح ومشوي مع زبدة الثوم والأعشاب ولمسة زعفران فاخرة.',
+      description:
+        'جمبري جامبو طازج منظف ومفتوح الظهر، مشوي على الصاج الساخن مع زبدة الثوم، البقدونس الطازج، رشة فلفل مجروش وخيوط الزعفران، يُقدم مع الليمون المشوي وخبزنا الساخن.',
+      price: 118,
+      categoryId: 'shrimp',
+      image: '/images/grilled-shrimp.jpg',
+      badge: 'نكهة خاصة',
+      featured: true,
+      popular: true,
+      tags: ['خالي من الجلوتين', 'الأكثر مبيعاً'],
+      prepTime: '15 دقيقة',
+      caloriesOrDuration: '540 سعرة',
+      optionGroups: [
+        {
+          id: 'prep',
+          title: 'درجة التتبيلة',
+          required: true,
+          options: [
+            { id: 'garlic-herb', label: 'زبدة الثوم والأعشاب (عادي)', priceDelta: 0 },
+            { id: 'spicy-cajun', label: 'تتبيلة بحرية حارة', priceDelta: 0 },
+            { id: 'breaded', label: 'مقلي مقرمش بصلصة الترتار', priceDelta: 0 },
+          ],
+        },
+        {
+          id: 'portion',
+          title: 'الكمية',
+          required: true,
+          options: [
+            { id: 'standard', label: 'طبق فردي (350 غرام)', priceDelta: 0 },
+            { id: 'double', label: 'حجم مزدوج (700 غرام)', priceDelta: 95 },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'sayadeya-rice',
+      name: 'أرز صيادية أصيل بفيليه السمك',
+      shortDescription: 'أرز بسمتي مطهو بالبصل المكرمل والبهارات البحرية مع فيليه سمك مقرمش وصنوبر محمص.',
+      description:
+        'وصفة الصيادية الساحلية الأصيلة: أرز بسمتي طويل الحبة مطبوخ بمرق السمك الغني والبصل المكرمل والقرفة والكمون، يعلوه فيليه سمك طري محمر وبصل مقرمش وصنوبر محمص.',
+      price: 68,
+      categoryId: 'rice',
+      image: '/images/sayadeya-rice.jpg',
+      badge: 'وصفة أصيلة',
       featured: false,
       popular: true,
-      tags: ['Vegetarian', 'Signature'],
-      prepTime: '16 min',
-      caloriesOrDuration: '580 kcal',
+      tags: ['تراثي', 'مشبع'],
+      prepTime: '15 دقيقة',
+      caloriesOrDuration: '680 سعرة',
       optionGroups: [
         {
-          id: 'spice',
-          title: 'Spice Level',
+          id: 'protein',
+          title: 'الإضافة على الصيادية',
           required: true,
           options: [
-            { id: 'mild', label: 'Mild & Aromatic', priceDelta: 0 },
-            { id: 'medium', label: 'Warm Harissa Kick', priceDelta: 0 },
-            { id: 'bold', label: 'Chef’s Fiery Chili Oil', priceDelta: 1 },
-          ],
-        },
-        {
-          id: 'sides',
-          title: 'Pair With',
-          multiSelect: true,
-          options: [
-            { id: 'merguez', label: 'Artisan Lamb Merguez', priceDelta: 5.5 },
-            { id: 'extra-bread', label: 'Extra Grilled Sourdough', priceDelta: 3 },
+            { id: 'fillet', label: 'فيليه سمك هامور محمر', priceDelta: 0 },
+            { id: 'shrimp-top', label: 'جمبري مشوي بدل السمك', priceDelta: 15 },
+            { id: 'plain', label: 'أرز صيادية سادة (بدون سمك)', priceDelta: -36 },
           ],
         },
       ],
     },
     {
-      id: 'honey-cardamom-latte',
-      name: 'Iced Honey Cardamom Latte',
-      shortDescription: 'Double ristretto poured over raw wildflower honey, green cardamom & velvety milk.',
+      id: 'grilled-seabass',
+      name: 'سمك سيباس مشوي بالليمون والأعشاب',
+      shortDescription: 'سيباس بحري كامل مشوي بصلصة زيت الزيتون والروزماري والثوم المشوي.',
       description:
-        'Small-batch Ethiopian espresso shaken lightly with crushed green cardamom syrup and raw local wildflower honey over crystal clear ice. Smooth, floral, and balanced — available hot or iced.',
-      price: 6.5,
-      categoryId: 'coffee',
-      image: '/images/featured-iced-latte.jpg',
-      badge: 'Bestseller',
-      featured: false,
-      popular: true,
-      tags: ['Vegetarian', 'Gluten-Free'],
-      prepTime: '5 min',
-      caloriesOrDuration: '170 kcal',
-      optionGroups: [
-        {
-          id: 'temp',
-          title: 'Temperature',
-          required: true,
-          options: [
-            { id: 'iced', label: 'Iced (14 oz)', priceDelta: 0 },
-            { id: 'hot', label: 'Hot Ceramic (10 oz)', priceDelta: 0 },
-          ],
-        },
-        {
-          id: 'milk',
-          title: 'Milk Option',
-          required: true,
-          options: [
-            { id: 'whole', label: 'Organic Whole Milk', priceDelta: 0 },
-            { id: 'oat', label: 'Barista Oat Milk', priceDelta: 1 },
-            { id: 'almond', label: 'Unsweetened Almond Milk', priceDelta: 1 },
-          ],
-        },
-      ],
+        'سمك سيباس متوسطي طازج مشوي بإتقان لقرمشة خفيفة من الخارج ولحم أبيض ناعم من الداخل، متبل بالروزماري والزعتر البري وشرائح الليمون.',
+      price: 115,
+      categoryId: 'grilled-fish',
+      image: '/images/grilled-fish.jpg',
+      tags: ['خفيف وصحي', 'مشوي على الفحم'],
+      prepTime: '18 دقيقة',
+      caloriesOrDuration: '520 سعرة',
     },
     {
-      id: 'golden-brunch-box',
-      name: 'Solstice Weekend Brunch Box',
-      shortDescription: 'Serves 4 · 4 artisan croissants, 2 tartines, seasonal fruit bowl & carafe of iced latte.',
+      id: 'saffron-shrimp-tagine',
+      name: 'طاجن جمبري بالكريمة والزعفران',
+      shortDescription: 'طاجن فخار ساخن بقطع الجمبري، الكريمة الغنية، الزعفران والجبن الذائب.',
       description:
-        'Host effortlessly with our signature curated table box. Includes four flaky pistachio & butter croissants, two halved wild mushroom tartines, seasonal market berries, whipped cultured butter, fig jam, and a chilled liter carafe of honey cardamom latte.',
-      price: 58.0,
-      compareAtPrice: 72.0,
-      categoryId: 'catering',
-      image: '/images/golden-brunch-box.jpg',
-      badge: 'Save 20%',
-      featured: false,
-      popular: false,
-      tags: ['Vegetarian', 'Shareable'],
-      prepTime: '25 min',
-      caloriesOrDuration: 'Serves 4',
-      optionGroups: [
-        {
-          id: 'beverage',
-          title: 'Carafe Selection',
-          required: true,
-          options: [
-            { id: 'cardamom-latte', label: 'Iced Honey Cardamom Latte (1L)', priceDelta: 0 },
-            { id: 'cold-brew', label: 'Single-Origin Cold Brew (1L)', priceDelta: 0 },
-            { id: 'citrus-spritz', label: 'Blood Orange Botanical Spritz (1L)', priceDelta: 2 },
-          ],
-        },
-      ],
+        'جمبري طازج مطهو في طاجن فخار مع صوص الكريمة بالثوم والزعفران والفلفل الحلو، يُقدّم ساخناً مع الخبز المحمص أو الأرز الأبيض.',
+      price: 124,
+      categoryId: 'shrimp',
+      image: '/images/grilled-shrimp.jpg',
+      badge: 'جديد',
+      tags: ['طاجن فخار', 'ساخن'],
+      prepTime: '18 دقيقة',
+      caloriesOrDuration: '610 سعرة',
     },
     {
-      id: 'roasted-veggie-bowl',
-      name: 'Golden Tahini Mezze Bowl',
-      shortDescription: 'Crispy herbed falafel, charred sweet potato, hummus, pickled turnip & pomegranate.',
+      id: 'family-feast-box',
+      name: 'وليمة فيش فاكتورى العائلية (4 أشخاص)',
+      shortDescription: '2 سمك مشوي + كيلو جمبري مشكل + طبق صيادية عائلي + كاليماري وسلطات.',
       description:
-        '100% plant-based Mediterranean comfort bowl layered with warm quinoa, saffron-roasted squash, whipped garlic hummus, cucumber-mint salad, crunchy chickpea falafel, and ruby pomegranate jewels.',
-      price: 17.5,
-      categoryId: 'bowls',
-      image: '/images/roasted-veggie-bowl.jpg',
-      tags: ['Vegan', 'Gluten-Free'],
-      prepTime: '14 min',
-      caloriesOrDuration: '560 kcal',
-      optionGroups: [
-        {
-          id: 'dressing',
-          title: 'Dressing',
-          required: true,
-          options: [
-            { id: 'tahini', label: 'Meyer Lemon Tahini', priceDelta: 0 },
-            { id: 'herb-zhoug', label: 'Green Herb Zhoug (Spicy)', priceDelta: 0 },
-          ],
-        },
-      ],
+        'مجموعة الضيافة الكاملة للمناسبات والعزائم: سمكتان مشويتان على الفحم، تشكيلة جمبري مشوي ومقلي، صحن كبير أرز صيادية، حلقات كاليماري، طحينة، حمر، وسلطة جرجير.',
+      price: 395,
+      compareAtPrice: 465,
+      categoryId: 'platters',
+      image: '/images/hero.jpg',
+      badge: 'وفر 70 ر.س',
+      tags: ['للمشاركة', 'عائلي'],
+      prepTime: '30 دقيقة',
+      caloriesOrDuration: 'يكفي 4–5 أشخاص',
     },
     {
-      id: 'morning-pastry-trio',
-      name: 'Baker’s Morning Trio',
-      shortDescription: 'Chef’s daily selection of three warm laminated pastries boxed with house berry jam.',
+      id: 'crispy-calamari',
+      name: 'حلقات كاليماري مقرمشة مع صوص الترتار',
+      shortDescription: 'كاليماري طازج بتغليفة ذهبية خفيفة مع صوص الترتار والطحينة والليمون.',
       description:
-        'Always includes one roasted pistachio croissant plus two rotating seasonal viennoiseries fresh from the stone deck oven — ideal for studio meetings, family breakfasts, or thoughtful thank-you gifts.',
-      price: 19.0,
-      compareAtPrice: 22.5,
-      categoryId: 'bakery',
-      image: '/images/featured-pistachio-croissant.jpg',
-      tags: ['Vegetarian', 'Baked Daily'],
-      prepTime: 'Ready now',
-      caloriesOrDuration: '3 pastries',
+        'حلقات حبار طازجة متبلة ومقلية حتى القرمشة الذهبية، تُقدّم ساخنة مع صوص الترتار المنزلي وطحينة بالليمون.',
+      price: 54,
+      categoryId: 'sides-drinks',
+      image: '/images/seafood-platter.jpg',
+      tags: ['مقبلات', 'مقرمش'],
+      prepTime: '10 دقائق',
+      caloriesOrDuration: '390 سعرة',
     },
     {
-      id: 'citrus-tonic-espresso',
-      name: 'Orange Blossom Espresso Tonic',
-      shortDescription: 'Bright single-origin espresso layered over botanical tonic, fresh orange & rosemary.',
+      id: 'lemon-mint-cooler',
+      name: 'عصير ليمون بالنعناع المثلج',
+      shortDescription: 'ليمون أصفر طازج مع أوراق النعناع الأخضر وثلج مجروش — منعش مع المأكولات البحرية.',
       description:
-        'Crisp, sparkling, and invigorating. Pulled bright with Ethiopian heirloom beans and poured gently over botanical tonic water, expressed Valencia orange peel, and a bruised rosemary sprig.',
-      price: 7.0,
-      categoryId: 'coffee',
-      image: '/images/citrus-tonic-espresso.jpg',
-      tags: ['Vegan', 'Gluten-Free', 'New'],
-      prepTime: '4 min',
-      caloriesOrDuration: '85 kcal',
+        'مشروبنا المنعش المحضّر فور الطلب من عصير الليمون الطبيعي وأوراق النعناع الطازجة، مثالي لموازنة نكهات المشويات البحرية.',
+      price: 22,
+      categoryId: 'sides-drinks',
+      image: '/images/hero.jpg',
+      tags: ['طازج', 'نباتي'],
+      prepTime: '4 دقائق',
+      caloriesOrDuration: '110 سعرة',
     },
   ],
 
   reviewsSection: {
-    eyebrow: 'Loved by locals',
-    title: '4.9 stars across 840+ morning rituals',
+    eyebrow: 'آراء ضيوفنا في الرياض',
+    title: 'تقييم 4.9 نجوم من أكثر من 1,240 ضيفاً',
     subtitle:
-      'From weekday espresso stops to unhurried Sunday brunches — here is what our guests say after visiting.',
+      'نحرص على جودة الصيد اليومي وسرعة الضيافة في كل طلب داخلي أو خارجي.',
     averageRating: '4.9',
-    totalReviews: '842',
-    ctaLabel: 'Book Your Table',
+    totalReviews: '1,240',
+    ctaLabel: 'احجز طاولتك الآن',
     items: [
       {
         id: 'r1',
-        author: 'Maya Alvarez',
-        role: 'Verified Local Guide',
+        author: 'عبدالله القحطاني',
+        role: 'ضيف دائم · الرياض',
         rating: 5,
-        date: '2 days ago',
-        text: 'The pistachio croissant alone is worth the drive across town. Ordering ahead on WhatsApp took ten seconds and my coffee was still piping hot when I walked in.',
-        orderedItem: 'Roasted Pistachio Cream Croissant',
+        date: 'قبل يومين',
+        text: 'الناجل المشوي على الفحم وأرز الصيادية لا يعلى عليهما في الرياض. حجزت الطاولة عبر الواتساب في ثوانٍ وكان الاستقبال راقياً والأسماك طازجة جداً.',
+        orderedItem: 'سمك ناجل مشوي على الفحم',
         platform: 'Google',
-        avatarInitials: 'MA',
+        avatarInitials: 'ع ق',
       },
       {
         id: 'r2',
-        author: 'Daniel Park',
-        role: 'Regular Guest',
+        author: 'سارة الدوسري',
+        role: 'تقييم موثق',
         rating: 5,
-        date: '1 week ago',
-        text: 'Calm, sunlit interior and the best shakshuka in the neighborhood. Staff remembered our dietary notes immediately and brought out fresh sourdough straight from the oven.',
-        orderedItem: 'Cast-Iron Ember Shakshuka',
-        platform: 'Instagram',
-        avatarInitials: 'DP',
+        date: 'قبل أسبوع',
+        text: 'طلبنا الطبق البحري المشكل للعائلة، التقديم فاخر، الجمبري الجامبو متبل بإتقان والكاليماري مقرمش والخدمة سريعة سواء في المطعم أو الاستلام.',
+        orderedItem: 'طبق فيش فاكتورى البحري المشكل',
+        platform: 'Google',
+        avatarInitials: 'س د',
       },
       {
         id: 'r3',
-        author: 'Hannah Okafor',
-        role: 'Studio Producer',
+        author: 'فيصل العتيبي',
+        role: 'مرشد محلي',
         rating: 5,
-        date: '2 weeks ago',
-        text: 'We ordered two Solstice Weekend Brunch Boxes for a client shoot and everyone stopped to take photos before eating. Packaging is gorgeous and everything tastes restaurant-fresh.',
-        orderedItem: 'Solstice Weekend Brunch Box',
-        platform: 'Google',
-        avatarInitials: 'HO',
+        date: 'قبل أسبوعين',
+        text: 'من أفضل مطاعم المأكولات البحرية في العليا. النظافة ممتازة، الأسعار عادلة مقارنة بالجودة، والطلب عبر الواتساب مريح وسريع جداً.',
+        orderedItem: 'جمبري جامبو مشوي بصلصة الزبدة والزعفران',
+        platform: 'Instagram',
+        avatarInitials: 'ف ع',
       },
     ],
   },
 
   location: {
-    eyebrow: 'Visit or pick up',
-    title: 'Find us in the Maplewood Arts District',
-    addressLine1: '428 Mercer Courtyard, Suite B',
-    addressLine2: 'Maplewood, Portland, OR 97209',
-    neighborhood: 'Maplewood Courtyard',
-    landmark: 'Across from Botanical Books, corner patio entrance',
-    parkingNote: 'Free 20-min pickup zone right outside + bike racks',
-    mapQueryUrl: 'https://maps.google.com/?q=428+Mercer+Courtyard+Portland+OR',
-    coordinatesLabel: '45.5231° N · 122.6765° W',
-    openLabel: 'Open now',
-    closedLabel: 'Closed now',
-    serviceRadius: 'Same-hour local delivery within 4 miles',
+    eyebrow: 'موقعنا في الرياض',
+    title: 'تفضل بزيارتنا في حي العليا — طريق التحلية',
+    addressLine1: 'طريق الأمير محمد بن عبدالعزيز (التحلية)، حي العليا',
+    addressLine2: 'الرياض 12241، المملكة العربية السعودية',
+    neighborhood: 'حي العليا · الرياض',
+    landmark: 'بجوار مركز التحلية التجاري، مدخل مخصص للعائلات والأفراد',
+    parkingNote: 'مواقف سيارات مجانية أمام المطعم + خدمة صف السيارات مساءً',
+    mapQueryUrl: 'https://maps.google.com/?q=Al+Olaya+Tahlia+Street+Riyadh+Saudi+Arabia',
+    coordinatesLabel: '24.6967° N · 46.6852° E',
+    openLabel: 'مفتوح الآن',
+    closedLabel: 'مغلق الآن',
+    serviceRadius: 'توصيل مبرد وساخن لجميع أحياء شمال ووسط الرياض',
     hours: [
-      { day: 'Monday', shortDay: 'Mon', hours: '7:30 AM – 6:00 PM' },
-      { day: 'Tuesday', shortDay: 'Tue', hours: '7:30 AM – 6:00 PM' },
-      { day: 'Wednesday', shortDay: 'Wed', hours: '7:30 AM – 6:00 PM' },
-      { day: 'Thursday', shortDay: 'Thu', hours: '7:30 AM – 9:00 PM' },
-      { day: 'Friday', shortDay: 'Fri', hours: '7:30 AM – 9:00 PM' },
-      { day: 'Saturday', shortDay: 'Sat', hours: '8:00 AM – 9:00 PM' },
-      { day: 'Sunday', shortDay: 'Sun', hours: '8:00 AM – 5:00 PM' },
+      { day: 'السبت', shortDay: 'سبت', hours: '12:30 ظهراً – 1:00 صباحاً' },
+      { day: 'الأحد', shortDay: 'أحد', hours: '12:30 ظهراً – 12:30 صباحاً' },
+      { day: 'الإثنين', shortDay: 'إثنين', hours: '12:30 ظهراً – 12:30 صباحاً' },
+      { day: 'الثلاثاء', shortDay: 'ثلاثاء', hours: '12:30 ظهراً – 12:30 صباحاً' },
+      { day: 'الأربعاء', shortDay: 'أربعاء', hours: '12:30 ظهراً – 1:00 صباحاً' },
+      { day: 'الخميس', shortDay: 'خميس', hours: '12:30 ظهراً – 2:00 صباحاً' },
+      { day: 'الجمعة', shortDay: 'جمعة', hours: '1:00 ظهراً – 2:00 صباحاً' },
     ],
   },
 
   footer: {
     blurb:
-      'Small-batch bakery, seasonal kitchen, and specialty coffee bar designed for unhurried mornings and effortless WhatsApp ordering.',
-    copyrightOwner: 'Solstice Table',
+      'فيش فاكتورى للمأكولات البحرية — وجهتك في الرياض للاستمتاع بأجود الأسماك الطازجة، الجمبري المشوي، وأرز الصيادية الأصيل مع حجز وطلب فوري عبر الواتساب.',
+    copyrightOwner: 'فيش فاكتورى للمأكولات البحرية · Fish Factory Seafood',
   },
 };
 
-/** Format any price using the brand's currency settings in siteConfig. */
 export function formatPrice(amount: number): string {
   const formatted = amount.toFixed(amount % 1 === 0 ? 0 : 2);
   return siteConfig.brand.currencyPosition === 'prefix'

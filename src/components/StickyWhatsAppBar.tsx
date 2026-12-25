@@ -23,18 +23,18 @@ export function StickyWhatsAppBar({ cartCount, cartTotal, onOpenCart }: StickyWh
                 className="flex-1 inline-flex items-center justify-between gap-2 h-11 px-4 rounded-full bg-[var(--color-brand-primary)] text-[var(--color-brand-primary-fg)] text-sm font-bold cursor-pointer"
               >
                 <span className="inline-flex items-center gap-2">
-                  <ShoppingBag className="w-4 h-4" />
-                  <span>{cartCount} {cartCount === 1 ? 'item' : 'items'}</span>
+                  <ShoppingBag className="w-4 h-4 text-[var(--color-brand-accent)]" />
+                  <span>{cartCount} {cartCount === 1 ? 'صنف' : 'أصناف'}</span>
                 </span>
                 <span>{formatPrice(cartTotal)}</span>
               </button>
               <a
                 href={buildQuickBookingUrl(
-                  `Hi ${siteConfig.brand.name}! I have a quick question about my order.`
+                  `السلام عليكم ${siteConfig.brand.name}، لدي استفسار سريع حول طلبي.`
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Chat on WhatsApp"
+                aria-label="تواصل عبر الواتساب"
                 className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-[var(--color-brand-whatsapp)] text-white shrink-0 shadow-sm"
               >
                 <WhatsAppIcon className="w-5 h-5" />
@@ -49,13 +49,13 @@ export function StickyWhatsAppBar({ cartCount, cartTotal, onOpenCart }: StickyWh
                 className="flex-1 inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full bg-[var(--color-brand-whatsapp)] hover:bg-[var(--color-brand-whatsapp-hover)] text-white text-sm font-bold shadow-sm transition-colors"
               >
                 <WhatsAppIcon className="w-5 h-5" />
-                Book or Order on WhatsApp
+                احجز أو اطلب عبر الواتساب
               </a>
               <a
                 href="#menu"
                 className="inline-flex items-center justify-center h-11 px-4 rounded-full bg-[var(--color-brand-surface-alt)] text-[var(--color-brand-text)] text-xs font-bold shrink-0"
               >
-                Menu
+                المنيو
               </a>
             </>
           )}
@@ -63,16 +63,16 @@ export function StickyWhatsAppBar({ cartCount, cartTotal, onOpenCart }: StickyWh
       </div>
 
       {/* Desktop floating WhatsApp booking / order button */}
-      <div className="hidden md:flex fixed bottom-6 right-6 z-40 items-center gap-3">
+      <div className="hidden md:flex fixed bottom-6 left-6 z-40 items-center gap-3">
         {cartCount > 0 && (
           <button
             type="button"
             onClick={onOpenCart}
             className="inline-flex items-center gap-2.5 h-13 px-5 rounded-full bg-[var(--color-brand-primary)] hover:bg-[var(--color-brand-primary-hover)] text-[var(--color-brand-primary-fg)] text-sm font-bold shadow-xl hover:shadow-2xl hover:-translate-y-0.5 transition-all cursor-pointer"
           >
-            <ShoppingBag className="w-4 h-4" />
-            <span>View Order ({cartCount})</span>
-            <span className="pl-2 border-l border-white/25">{formatPrice(cartTotal)}</span>
+            <ShoppingBag className="w-4 h-4 text-[var(--color-brand-accent)]" />
+            <span>عرض الطلب ({cartCount})</span>
+            <span className="pr-2 border-r border-white/25">{formatPrice(cartTotal)}</span>
           </button>
         )}
 
@@ -83,7 +83,7 @@ export function StickyWhatsAppBar({ cartCount, cartTotal, onOpenCart }: StickyWh
           className="group inline-flex items-center gap-2.5 h-13 px-5 rounded-full bg-[var(--color-brand-whatsapp)] hover:bg-[var(--color-brand-whatsapp-hover)] text-white text-sm font-bold shadow-xl hover:shadow-2xl hover:-translate-y-0.5 transition-all"
         >
           <WhatsAppIcon className="w-5 h-5 group-hover:scale-110 transition-transform" />
-          <span>WhatsApp Booking</span>
+          <span>حجز وطلب واتساب</span>
         </a>
       </div>
     </>

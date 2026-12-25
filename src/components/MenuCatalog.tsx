@@ -54,42 +54,42 @@ export function MenuCatalog({
   return (
     <section
       id="menu"
-      className="py-14 sm:py-20 bg-[var(--color-brand-surface-alt)]/55 border-y border-[var(--color-brand-border)] scroll-mt-16"
+      className="py-14 sm:py-20 bg-[var(--color-brand-surface-alt)]/70 border-y border-[var(--color-brand-border)] scroll-mt-16"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Section Heading */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7 sm:mb-8">
           <div className="max-w-xl">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--color-brand-accent)] mb-2">
-              Interactive Digital Menu
+            <p className="text-xs font-bold text-[var(--color-brand-accent)] mb-2">
+              المنيو التفاعلي
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--color-brand-text)]">
-              Build your order in seconds
+            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--color-brand-text)]">
+              اختر أطباقك واطلب في ثوانٍ
             </h2>
             <p className="mt-2 text-sm sm:text-base text-[var(--color-brand-text-muted)]">
-              Tap any item to customize options, add to your bag, and send your order straight to our kitchen on WhatsApp — zero app downloads.
+              اضغط على أي طبق لتحديد طريقة التحضير والإضافات، ثم أرسل طلبك مباشرة إلى مطبخنا عبر الواتساب.
             </p>
           </div>
 
           {/* Search Box */}
           <div className="relative w-full md:w-72 shrink-0">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--color-brand-text-muted)]" />
+            <Search className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--color-brand-text-muted)]" />
             <input
               type="text"
               role="searchbox"
               inputMode="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search dishes, coffee, vegan..."
-              aria-label="Search menu items"
-              className="w-full h-11 pl-10 pr-9 rounded-full bg-[var(--color-brand-surface)] border border-[var(--color-brand-border)] text-sm text-[var(--color-brand-text)] placeholder:text-[var(--color-brand-text-muted)]/75 focus:outline-none focus:ring-2 focus:ring-[var(--color-brand-primary)]/20 focus:border-[var(--color-brand-primary)] transition-all"
+              placeholder="ابحث عن سمك، جمبري، صيادية..."
+              aria-label="ابحث في المنيو"
+              className="w-full h-11 pr-10 pl-9 rounded-full bg-[var(--color-brand-surface)] border border-[var(--color-brand-border)] text-sm text-[var(--color-brand-text)] placeholder:text-[var(--color-brand-text-muted)]/75 focus:outline-none focus:ring-2 focus:ring-[var(--color-brand-primary)]/20 focus:border-[var(--color-brand-primary)] transition-all"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                aria-label="Clear search"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-full text-[var(--color-brand-text-muted)] hover:bg-[var(--color-brand-surface-alt)] cursor-pointer"
+                aria-label="مسح البحث"
+                className="absolute left-2.5 top-1/2 -translate-y-1/2 p-1 rounded-full text-[var(--color-brand-text-muted)] hover:bg-[var(--color-brand-surface-alt)] cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -100,7 +100,7 @@ export function MenuCatalog({
         {/* Category Pills */}
         <div
           role="tablist"
-          aria-label="Menu categories"
+          aria-label="أقسام المنيو"
           className="flex items-center gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 pb-2"
         >
           {siteConfig.categories.map((cat) => {
@@ -139,9 +139,9 @@ export function MenuCatalog({
 
         {/* Dietary / Filter Chips */}
         <div className="mt-3 flex items-center gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 pb-1">
-          <span className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--color-brand-text-muted)] shrink-0 mr-1">
+          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--color-brand-text-muted)] shrink-0 ml-1">
             <SlidersHorizontal className="w-3 h-3" />
-            Filter:
+            تصفية:
           </span>
           {availableTags.map((tag) => {
             const selected = activeTag === tag;
@@ -165,8 +165,8 @@ export function MenuCatalog({
         {/* Active Category Subhead */}
         <div className="mt-6 mb-5 flex items-center justify-between gap-2">
           <p className="text-xs sm:text-sm text-[var(--color-brand-text-muted)]">
-            Showing <strong className="text-[var(--color-brand-text)]">{filteredItems.length}</strong>{' '}
-            {filteredItems.length === 1 ? 'item' : 'items'}
+            عرض <strong className="text-[var(--color-brand-text)]">{filteredItems.length}</strong>{' '}
+            {filteredItems.length === 1 ? 'صنف' : 'أصناف'}
             {activeCategoryObj && activeCategory !== 'all' ? ` · ${activeCategoryObj.description}` : ''}
           </p>
           {(activeCategory !== 'all' || activeTag || searchQuery) && (
@@ -175,7 +175,7 @@ export function MenuCatalog({
               onClick={resetFilters}
               className="text-xs font-semibold text-[var(--color-brand-accent)] hover:underline cursor-pointer shrink-0"
             >
-              Reset filters
+              إعادة تعيين الفلاتر
             </button>
           )}
         </div>
@@ -183,18 +183,18 @@ export function MenuCatalog({
         {/* Catalog Grid */}
         {filteredItems.length === 0 ? (
           <div className="rounded-3xl bg-[var(--color-brand-surface)] border border-[var(--color-brand-border)] p-10 text-center">
-            <p className="font-display text-xl font-semibold text-[var(--color-brand-text)]">
-              No menu items match your filter
+            <p className="font-display text-xl font-bold text-[var(--color-brand-text)]">
+              لا توجد أطباق مطابقة لبحثك
             </p>
             <p className="text-sm text-[var(--color-brand-text-muted)] mt-1">
-              Try clearing your search or switching to another category.
+              جرّب مسح نص البحث أو اختيار قسم آخر.
             </p>
             <button
               type="button"
               onClick={resetFilters}
               className="mt-5 inline-flex items-center justify-center h-10 px-5 rounded-full bg-[var(--color-brand-primary)] text-[var(--color-brand-primary-fg)] text-sm font-semibold cursor-pointer"
             >
-              Show all items
+              عرض جميع الأطباق
             </button>
           </div>
         ) : (
@@ -217,12 +217,12 @@ export function MenuCatalog({
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                     {item.badge && (
-                      <span className="hidden md:inline-block absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-[var(--color-brand-surface)]/95 text-[10px] font-bold text-[var(--color-brand-primary)] shadow-xs">
+                      <span className="hidden md:inline-block absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-[var(--color-brand-surface)]/95 text-[10px] font-bold text-[var(--color-brand-primary)] shadow-xs">
                         {item.badge}
                       </span>
                     )}
                     {qty > 0 && (
-                      <span className="md:hidden absolute top-1.5 right-1.5 min-w-[22px] h-[22px] px-1.5 rounded-full bg-[var(--color-brand-accent)] text-white text-[11px] font-bold flex items-center justify-center shadow">
+                      <span className="md:hidden absolute top-1.5 left-1.5 min-w-[22px] h-[22px] px-1.5 rounded-full bg-[var(--color-brand-accent)] text-white text-[11px] font-bold flex items-center justify-center shadow">
                         {qty}
                       </span>
                     )}
@@ -235,14 +235,14 @@ export function MenuCatalog({
                         {item.tags.slice(0, 2).map((tag) => (
                           <span
                             key={tag}
-                            className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[var(--color-brand-surface-alt)] text-[var(--color-brand-text-muted)]"
+                            className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[var(--color-brand-surface-alt)] text-[var(--color-brand-text-muted)]"
                           >
                             {tag}
                           </span>
                         ))}
                       </div>
 
-                      <h3 className="font-display text-base sm:text-lg font-semibold text-[var(--color-brand-text)] leading-snug group-hover:text-[var(--color-brand-primary)] transition-colors line-clamp-1">
+                      <h3 className="font-display text-base sm:text-lg font-bold text-[var(--color-brand-text)] leading-snug group-hover:text-[var(--color-brand-primary)] transition-colors line-clamp-1">
                         {item.name}
                       </h3>
 
@@ -255,7 +255,7 @@ export function MenuCatalog({
                     <div className="mt-3 pt-2.5 border-t border-[var(--color-brand-border)]/60 flex items-center justify-between gap-2">
                       <div className="min-w-0">
                         <div className="flex items-baseline gap-1.5">
-                          <span className="text-base font-extrabold text-[var(--color-brand-text)]">
+                          <span className="text-base font-extrabold text-[var(--color-brand-primary)]">
                             {formatPrice(item.price)}
                           </span>
                           {item.compareAtPrice && (
@@ -280,7 +280,7 @@ export function MenuCatalog({
                           <button
                             type="button"
                             onClick={() => onQuickDecrement(item.id)}
-                            aria-label={`Remove one ${item.name}`}
+                            aria-label={`إنقاص ${item.name}`}
                             className="w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center cursor-pointer"
                           >
                             <Minus className="w-3.5 h-3.5" />
@@ -289,7 +289,7 @@ export function MenuCatalog({
                           <button
                             type="button"
                             onClick={() => onQuickAdd(item)}
-                            aria-label={`Add one more ${item.name}`}
+                            aria-label={`إضافة المزيد من ${item.name}`}
                             className="w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center cursor-pointer"
                           >
                             <Plus className="w-3.5 h-3.5" />
@@ -313,7 +313,7 @@ export function MenuCatalog({
                           }`}
                         >
                           <Plus className="w-3.5 h-3.5" />
-                          <span>{qty > 0 ? `${qty} in bag` : hasOptions ? 'Options' : 'Add'}</span>
+                          <span>{qty > 0 ? `${qty} في السلة` : hasOptions ? 'خيارات' : 'أضف'}</span>
                         </button>
                       )}
                     </div>

@@ -7,7 +7,7 @@ import {
   Check,
   Navigation,
   Car,
-  Bike,
+  Truck,
   ExternalLink,
 } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
@@ -19,10 +19,10 @@ export function LocationSection() {
   const [copied, setCopied] = useState(false);
 
   const todayIndex = new Date().getDay(); // 0 = Sunday
-  const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const dayNames = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
   const todayName = dayNames[todayIndex];
 
-  const fullAddress = `${location.addressLine1}, ${location.addressLine2}`;
+  const fullAddress = `${location.addressLine1}، ${location.addressLine2}`;
 
   const handleCopy = async () => {
     try {
@@ -37,14 +37,14 @@ export function LocationSection() {
   return (
     <section
       id="location"
-      className="py-16 sm:py-22 bg-[var(--color-brand-surface-alt)]/45 border-t border-[var(--color-brand-border)] scroll-mt-16"
+      className="py-16 sm:py-22 bg-[var(--color-brand-surface-alt)]/60 border-t border-[var(--color-brand-border)] scroll-mt-16"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="max-w-xl mb-9 sm:mb-11">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--color-brand-accent)] mb-2">
+          <p className="text-xs font-bold text-[var(--color-brand-accent)] mb-2">
             {location.eyebrow}
           </p>
-          <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--color-brand-text)]">
+          <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--color-brand-text)]">
             {location.title}
           </h2>
           <p className="mt-2 text-sm sm:text-base text-[var(--color-brand-text-muted)]">
@@ -55,27 +55,24 @@ export function LocationSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
           {/* Interactive-style Vector Map Placeholder */}
           <div className="lg:col-span-7 flex flex-col">
-            <div className="relative flex-1 min-h-[340px] sm:min-h-[420px] rounded-[28px] overflow-hidden border border-[var(--color-brand-border)] bg-[#ECE6DA] shadow-sm">
-              {/* Stylized Map SVG */}
+            <div className="relative flex-1 min-h-[340px] sm:min-h-[420px] rounded-[28px] overflow-hidden border border-[var(--color-brand-border)] bg-[#E8EEF5] shadow-sm">
+              {/* Stylized Riyadh Map SVG */}
               <svg
                 viewBox="0 0 800 520"
                 className="absolute inset-0 w-full h-full object-cover"
                 preserveAspectRatio="xMidYMid slice"
                 aria-hidden="true"
               >
-                {/* Base terrain */}
-                <rect width="800" height="520" fill="#EAE4D7" />
+                <rect width="800" height="520" fill="#E8EFF7" />
 
-                {/* Park / Courtyard Blocks */}
-                <rect x="40" y="45" width="180" height="125" rx="18" fill="#D4DFCE" />
-                <rect x="545" y="295" width="215" height="175" rx="22" fill="#D4DFCE" />
-                <circle cx="130" cy="110" r="24" fill="#C4D4BC" />
-                <circle cx="165" cy="92" r="14" fill="#C4D4BC" />
-                <circle cx="640" cy="365" r="32" fill="#C4D4BC" />
-                <circle cx="695" cy="395" r="18" fill="#C4D4BC" />
+                {/* Plaza / Park Zones */}
+                <rect x="40" y="45" width="180" height="125" rx="18" fill="#D4E2DC" />
+                <rect x="545" y="295" width="215" height="175" rx="22" fill="#D4E2DC" />
+                <circle cx="130" cy="110" r="24" fill="#BDD2C9" />
+                <circle cx="640" cy="365" r="32" fill="#BDD2C9" />
 
-                {/* Building footprints */}
-                <g fill="#DFD8CA">
+                {/* City blocks */}
+                <g fill="#D8E2EE">
                   <rect x="255" y="55" width="95" height="65" rx="8" />
                   <rect x="368" y="65" width="130" height="55" rx="8" />
                   <rect x="530" y="50" width="105" height="75" rx="8" />
@@ -88,7 +85,7 @@ export function LocationSection() {
                   <rect x="680" y="180" width="90" height="80" rx="8" />
                 </g>
 
-                {/* Highlighted storefront block */}
+                {/* Highlighted restaurant block */}
                 <rect
                   x="335"
                   y="185"
@@ -97,19 +94,19 @@ export function LocationSection() {
                   rx="14"
                   fill="#FFFFFF"
                   stroke="var(--color-brand-primary)"
-                  strokeWidth="2"
-                  strokeOpacity="0.28"
+                  strokeWidth="2.5"
+                  strokeOpacity="0.35"
                 />
 
                 {/* Secondary Roads */}
-                <g stroke="#FAF7F2" strokeWidth="14" strokeLinecap="round">
+                <g stroke="#FFFFFF" strokeWidth="14" strokeLinecap="round">
                   <line x1="0" y1="150" x2="800" y2="150" />
                   <line x1="0" y1="310" x2="800" y2="310" />
                   <line x1="230" y1="0" x2="230" y2="520" />
                   <line x1="518" y1="0" x2="518" y2="520" />
                 </g>
 
-                {/* Main Avenue Diagonal */}
+                {/* Main Avenue Diagonal (Tahlia St) */}
                 <path
                   d="M -20 420 Q 320 280 820 120"
                   fill="none"
@@ -120,73 +117,76 @@ export function LocationSection() {
                 <path
                   d="M -20 420 Q 320 280 820 120"
                   fill="none"
-                  stroke="#D9D1C3"
+                  stroke="#C89B3C"
+                  strokeOpacity="0.35"
                   strokeWidth="2"
                   strokeDasharray="10 12"
                 />
 
                 {/* Subtle Map Labels */}
                 <text
-                  x="92"
+                  x="130"
                   y="114"
-                  fill="#6B7A65"
-                  fontSize="12"
+                  textAnchor="middle"
+                  fill="#3C5E53"
+                  fontSize="13"
                   fontWeight="700"
-                  fontFamily="Plus Jakarta Sans, sans-serif"
-                  letterSpacing="1"
+                  fontFamily="Tajawal, sans-serif"
                 >
-                  BOTANICAL PARK
+                  حديقة العليا
                 </text>
                 <text
-                  x="600"
+                  x="650"
                   y="390"
-                  fill="#6B7A65"
-                  fontSize="12"
+                  textAnchor="middle"
+                  fill="#3C5E53"
+                  fontSize="13"
                   fontWeight="700"
-                  fontFamily="Plus Jakarta Sans, sans-serif"
-                  letterSpacing="1"
+                  fontFamily="Tajawal, sans-serif"
                 >
-                  ARTS PLAZA
+                  ساحة التحلية
                 </text>
                 <text
-                  x="72"
+                  x="120"
                   y="144"
-                  fill="#8C8375"
-                  fontSize="11"
+                  textAnchor="middle"
+                  fill="#5A6C80"
+                  fontSize="12"
                   fontWeight="600"
-                  fontFamily="Plus Jakarta Sans, sans-serif"
+                  fontFamily="Tajawal, sans-serif"
                 >
-                  NW MERCER ST
+                  طريق التحلية
                 </text>
                 <text
-                  x="560"
+                  x="630"
                   y="304"
-                  fill="#8C8375"
-                  fontSize="11"
+                  textAnchor="middle"
+                  fill="#5A6C80"
+                  fontSize="12"
                   fontWeight="600"
-                  fontFamily="Plus Jakarta Sans, sans-serif"
+                  fontFamily="Tajawal, sans-serif"
                 >
-                  MAPLEWOOD AVE
+                  طريق الملك فهد
                 </text>
               </svg>
 
-              {/* Top-left Map Badge */}
-              <div className="absolute top-4 left-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[var(--color-brand-surface)]/95 backdrop-blur-md border border-[var(--color-brand-border)] shadow-sm text-xs font-semibold text-[var(--color-brand-text)]">
+              {/* Top-right Map Badge */}
+              <div className="absolute top-4 right-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[var(--color-brand-surface)]/95 backdrop-blur-md border border-[var(--color-brand-border)] shadow-sm text-xs font-semibold text-[var(--color-brand-text)]">
                 <span className="w-2 h-2 rounded-full bg-emerald-500" />
                 <span>{location.neighborhood}</span>
-                <span className="hidden sm:inline text-[var(--color-brand-text-muted)] font-normal">
+                <span className="hidden sm:inline text-[var(--color-brand-text-muted)] font-normal" dir="ltr">
                   · {location.coordinatesLabel}
                 </span>
               </div>
 
               {/* Pulsing Brand Pin */}
               <div className="absolute top-[44%] left-[50%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
-                <div className="mb-2 px-3.5 py-1.5 rounded-xl bg-[var(--color-brand-primary)] text-[var(--color-brand-primary-fg)] shadow-xl text-xs font-bold whitespace-nowrap flex items-center gap-1.5">
-                  <span>{brand.name}</span>
-                  <span className="opacity-70 font-normal">· Pickup</span>
+                <div className="mb-2 px-3.5 py-1.5 rounded-xl bg-[var(--color-brand-primary)] text-[var(--color-brand-primary-fg)] shadow-xl text-xs font-bold whitespace-nowrap flex items-center gap-1.5 border border-[var(--color-brand-accent)]/40">
+                  <span>{brand.shortName}</span>
+                  <span className="text-[var(--color-brand-accent)] font-normal">· الرياض</span>
                 </div>
                 <div className="relative flex items-center justify-center">
-                  <span className="animate-pin-pulse absolute w-10 h-10 rounded-full bg-[var(--color-brand-accent)]/50" />
+                  <span className="animate-pin-pulse absolute w-10 h-10 rounded-full bg-[var(--color-brand-accent)]/55" />
                   <span className="relative w-11 h-11 rounded-full bg-[var(--color-brand-accent)] text-white shadow-lg ring-4 ring-white flex items-center justify-center">
                     <MapPin className="w-5 h-5" />
                   </span>
@@ -212,12 +212,12 @@ export function LocationSection() {
                     {copied ? (
                       <>
                         <Check className="w-3.5 h-3.5 text-emerald-600" />
-                        Copied
+                        تم النسخ
                       </>
                     ) : (
                       <>
                         <Copy className="w-3.5 h-3.5" />
-                        Copy
+                        نسخ
                       </>
                     )}
                   </button>
@@ -227,8 +227,8 @@ export function LocationSection() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-[var(--color-brand-primary)] hover:bg-[var(--color-brand-primary-hover)] text-[var(--color-brand-primary-fg)] text-xs font-bold transition-colors"
                   >
-                    <Navigation className="w-3.5 h-3.5" />
-                    Directions
+                    <Navigation className="w-3.5 h-3.5 text-[var(--color-brand-accent)]" />
+                    الاتجاهات
                   </a>
                 </div>
               </div>
@@ -241,10 +241,10 @@ export function LocationSection() {
               <div className="flex items-center justify-between gap-2 pb-4 border-b border-[var(--color-brand-border)]">
                 <div className="flex items-center gap-2">
                   <span className="w-9 h-9 rounded-xl bg-[var(--color-brand-surface-alt)] text-[var(--color-brand-primary)] flex items-center justify-center">
-                    <Clock className="w-4 h-4" />
+                    <Clock className="w-4 h-4 text-[var(--color-brand-accent)]" />
                   </span>
-                  <h3 className="font-display text-xl font-semibold text-[var(--color-brand-text)]">
-                    Opening Hours
+                  <h3 className="font-display text-xl font-bold text-[var(--color-brand-text)]">
+                    ساعات العمل
                   </h3>
                 </div>
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold">
@@ -253,7 +253,7 @@ export function LocationSection() {
                 </span>
               </div>
 
-              <ul className="mt-4 space-y-2.5 flex-1">
+              <ul className="mt-4 space-y-2 flex-1">
                 {location.hours.map((row) => {
                   const isToday = row.day === todayName;
                   return (
@@ -268,13 +268,13 @@ export function LocationSection() {
                       <span className="flex items-center gap-2">
                         <span>{row.day}</span>
                         {isToday && (
-                          <span className="text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-[var(--color-brand-primary)] text-white">
-                            Today
+                          <span className="text-[10px] px-1.5 py-0.5 rounded bg-[var(--color-brand-primary)] text-white">
+                            اليوم
                           </span>
                         )}
                       </span>
                       <span className={isToday ? 'text-[var(--color-brand-text)]' : ''}>
-                        {row.isClosed ? 'Closed' : row.hours}
+                        {row.isClosed ? 'مغلق' : row.hours}
                       </span>
                     </li>
                   );
@@ -287,7 +287,7 @@ export function LocationSection() {
                   <span>{location.parkingNote}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Bike className="w-4 h-4 text-[var(--color-brand-accent)] shrink-0" />
+                  <Truck className="w-4 h-4 text-[var(--color-brand-accent)] shrink-0" />
                   <span>{location.serviceRadius}</span>
                 </div>
                 <a
@@ -295,21 +295,21 @@ export function LocationSection() {
                   className="flex items-center gap-2 text-[var(--color-brand-text)] font-semibold hover:text-[var(--color-brand-primary)]"
                 >
                   <Phone className="w-4 h-4 text-[var(--color-brand-primary)] shrink-0" />
-                  <span>{contact.displayPhone}</span>
+                  <span dir="ltr">{contact.displayPhone}</span>
                 </a>
               </div>
 
               <div className="mt-5 grid grid-cols-2 gap-2.5">
                 <a
                   href={buildQuickBookingUrl(
-                    `Hi ${brand.name}! I'd like to book a table for today.`
+                    `السلام عليكم ${brand.name}، أرغب في حجز طاولة اليوم.`
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-1.5 h-11 rounded-full bg-[var(--color-brand-whatsapp)] hover:bg-[var(--color-brand-whatsapp-hover)] text-white text-xs font-bold transition-colors"
                 >
                   <WhatsAppIcon className="w-4 h-4" />
-                  Reserve Table
+                  حجز طاولة
                 </a>
                 <a
                   href={location.mapQueryUrl}
@@ -317,7 +317,7 @@ export function LocationSection() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-1.5 h-11 rounded-full border border-[var(--color-brand-border)] hover:bg-[var(--color-brand-surface-alt)] text-[var(--color-brand-text)] text-xs font-bold transition-colors"
                 >
-                  Open Maps
+                  خرائط جوجل
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </div>

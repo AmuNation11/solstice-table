@@ -14,14 +14,14 @@ export function Footer() {
           {/* Brand Column */}
           <div className="md:col-span-5">
             <div className="flex items-center gap-3">
-              <span className="w-10 h-10 rounded-full bg-white/15 text-white flex items-center justify-center font-display font-semibold text-sm">
+              <span className="w-10 h-10 rounded-full bg-white/10 border border-[var(--color-brand-accent)]/50 text-[var(--color-brand-accent)] flex items-center justify-center font-display font-bold text-sm">
                 {brand.monogram}
               </span>
               <div>
-                <span className="block font-display text-2xl font-semibold leading-none">
+                <span className="block font-display text-xl sm:text-2xl font-bold leading-none">
                   {brand.name}
                 </span>
-                <span className="block text-xs opacity-75 mt-1">{brand.tagline}</span>
+                <span className="block text-xs opacity-75 mt-1">{brand.englishName}</span>
               </div>
             </div>
             <p className="mt-4 text-sm leading-relaxed opacity-80 max-w-sm">
@@ -32,7 +32,7 @@ export function Footer() {
                 href={buildQuickBookingUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="WhatsApp"
+                aria-label="واتساب"
                 className="w-10 h-10 rounded-full bg-white/10 hover:bg-[var(--color-brand-whatsapp)] flex items-center justify-center transition-colors"
               >
                 <WhatsAppIcon className="w-4 h-4" />
@@ -41,7 +41,7 @@ export function Footer() {
                 href={contact.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Instagram"
+                aria-label="إنستغرام"
                 className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors"
               >
                 <svg
@@ -61,7 +61,7 @@ export function Footer() {
               </a>
               <a
                 href={`mailto:${contact.email}`}
-                aria-label="Email"
+                aria-label="البريد الإلكتروني"
                 className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors"
               >
                 <Mail className="w-4 h-4" />
@@ -71,28 +71,28 @@ export function Footer() {
 
           {/* Quick Links */}
           <div className="md:col-span-3">
-            <h3 className="text-xs font-bold uppercase tracking-[0.14em] opacity-65 mb-4">
-              Explore
+            <h3 className="text-xs font-bold text-[var(--color-brand-accent)] mb-4">
+              روابط سريعة
             </h3>
             <ul className="space-y-2.5 text-sm opacity-85">
               <li>
                 <a href="#featured" className="hover:opacity-100 hover:underline underline-offset-4">
-                  Signature Picks
+                  الأطباق المميزة
                 </a>
               </li>
               <li>
                 <a href="#menu" className="hover:opacity-100 hover:underline underline-offset-4">
-                  Digital Menu
+                  المنيو الرقمي
                 </a>
               </li>
               <li>
                 <a href="#reviews" className="hover:opacity-100 hover:underline underline-offset-4">
-                  Guest Reviews
+                  آراء الضيوف
                 </a>
               </li>
               <li>
                 <a href="#location" className="hover:opacity-100 hover:underline underline-offset-4">
-                  Location &amp; Hours
+                  الموقع وساعات العمل
                 </a>
               </li>
             </ul>
@@ -100,12 +100,12 @@ export function Footer() {
 
           {/* Contact Column */}
           <div className="md:col-span-4">
-            <h3 className="text-xs font-bold uppercase tracking-[0.14em] opacity-65 mb-4">
-              Visit &amp; Contact
+            <h3 className="text-xs font-bold text-[var(--color-brand-accent)] mb-4">
+              الزيارة والتواصل
             </h3>
             <ul className="space-y-3 text-sm opacity-85">
               <li className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 mt-0.5 shrink-0 opacity-75" />
+                <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-[var(--color-brand-accent)]" />
                 <span>
                   {location.addressLine1}
                   <br />
@@ -113,13 +113,17 @@ export function Footer() {
                 </span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 shrink-0 opacity-75" />
-                <a href={`tel:${contact.displayPhone.replace(/[^\d+]/g, '')}`} className="hover:underline">
+                <Phone className="w-4 h-4 shrink-0 text-[var(--color-brand-accent)]" />
+                <a
+                  href={`tel:${contact.displayPhone.replace(/[^\d+]/g, '')}`}
+                  dir="ltr"
+                  className="hover:underline"
+                >
                   {contact.displayPhone}
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 shrink-0 opacity-75" />
+                <Mail className="w-4 h-4 shrink-0 text-[var(--color-brand-accent)]" />
                 <a href={`mailto:${contact.email}`} className="hover:underline">
                   {contact.email}
                 </a>
@@ -130,10 +134,10 @@ export function Footer() {
 
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs opacity-70">
           <p>
-            © {year} {footer.copyrightOwner}. All rights reserved.
+            © {year} {footer.copyrightOwner}. جميع الحقوق محفوظة.
           </p>
           <p>
-            Brand &amp; colors configured in <code className="px-1.5 py-0.5 rounded bg-white/10">src/config/siteConfig.ts</code>
+            يمكن تعديل الألوان والمنيو من <code className="px-1.5 py-0.5 rounded bg-white/10">src/config/siteConfig.ts</code>
           </p>
         </div>
       </div>

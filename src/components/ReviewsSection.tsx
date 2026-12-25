@@ -11,10 +11,10 @@ export function ReviewsSection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-9 sm:mb-11">
           <div className="max-w-xl">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--color-brand-accent)] mb-2">
+            <p className="text-xs font-bold text-[var(--color-brand-accent)] mb-2">
               {reviewsSection.eyebrow}
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--color-brand-text)]">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--color-brand-text)]">
               {reviewsSection.title}
             </h2>
             <p className="mt-2.5 text-sm sm:text-base text-[var(--color-brand-text-muted)]">
@@ -24,7 +24,7 @@ export function ReviewsSection() {
 
           {/* Rating Summary Pill */}
           <div className="inline-flex items-center gap-4 p-4 rounded-2xl bg-[var(--color-brand-surface)] border border-[var(--color-brand-border)] shadow-xs self-start md:self-auto shrink-0">
-            <div className="font-display text-4xl font-semibold text-[var(--color-brand-text)] leading-none">
+            <div className="font-display text-4xl font-extrabold text-[var(--color-brand-primary)] leading-none">
               {reviewsSection.averageRating}
             </div>
             <div>
@@ -34,7 +34,7 @@ export function ReviewsSection() {
                 ))}
               </div>
               <p className="text-xs font-medium text-[var(--color-brand-text-muted)] mt-1">
-                Based on {reviewsSection.totalReviews} verified reviews
+                بناءً على {reviewsSection.totalReviews} تقييم موثق
               </p>
             </div>
           </div>
@@ -54,23 +54,23 @@ export function ReviewsSection() {
                       <Star key={idx} className="w-4 h-4 fill-amber-400" />
                     ))}
                   </div>
-                  <Quote className="w-6 h-6 text-[var(--color-brand-accent)]/25" />
+                  <Quote className="w-6 h-6 text-[var(--color-brand-accent)]/35" />
                 </div>
 
                 <p className="text-sm sm:text-[15px] leading-relaxed text-[var(--color-brand-text)]">
-                  “{review.text}”
+                  «{review.text}»
                 </p>
 
                 {review.orderedItem && (
                   <p className="mt-4 inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[var(--color-brand-surface-alt)] text-[var(--color-brand-primary)]">
-                    Ordered: {review.orderedItem}
+                    الطلب: {review.orderedItem}
                   </p>
                 )}
               </div>
 
               <div className="mt-6 pt-4 border-t border-[var(--color-brand-border)]/70 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
-                  <span className="w-10 h-10 rounded-full bg-[var(--color-brand-primary)] text-[var(--color-brand-primary-fg)] text-xs font-bold flex items-center justify-center shrink-0">
+                  <span className="w-10 h-10 rounded-full bg-[var(--color-brand-primary)] text-[var(--color-brand-accent)] text-xs font-bold flex items-center justify-center shrink-0">
                     {review.avatarInitials}
                   </span>
                   <div className="min-w-0">
@@ -97,15 +97,15 @@ export function ReviewsSection() {
         <div className="mt-12 rounded-[28px] bg-[var(--color-brand-primary)] text-[var(--color-brand-primary-fg)] p-6 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 relative overflow-hidden">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-12 -bottom-16 w-64 h-64 rounded-full opacity-15"
+            className="pointer-events-none absolute -left-12 -bottom-16 w-64 h-64 rounded-full opacity-20"
             style={{ background: 'var(--color-brand-accent)' }}
           />
           <div className="relative max-w-xl">
-            <h3 className="font-display text-2xl sm:text-3xl font-semibold leading-tight">
-              Skipping the weekend wait? Reserve or pre-order in one tap.
+            <h3 className="font-display text-2xl sm:text-3xl font-bold leading-tight">
+              تخطط لغداء أو عشاء بحري في الرياض؟ احجز طاولتك بضغطة واحدة.
             </h3>
             <p className="mt-2 text-sm sm:text-base opacity-85">
-              Message us directly on WhatsApp for table reservations, morning pastry holds, or custom group brunch boxes.
+              راسلنا مباشرة عبر الواتساب لحجز جلسات العائلات أو الأفراد، أو لتجهيز طلبات الولائم مسبقاً.
             </p>
           </div>
           <div className="relative flex flex-col sm:flex-row gap-3 shrink-0">

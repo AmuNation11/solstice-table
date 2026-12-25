@@ -1,12 +1,15 @@
 import { siteConfig } from '../config/siteConfig';
 
 /**
- * Injects colors from `src/config/siteConfig.ts` into `:root` CSS variables
- * so changing a single hex value instantly re-themes every Tailwind utility.
+ * Injects colors and RTL direction from `src/config/siteConfig.ts`
+ * so changing `siteConfig` re-themes the entire app immediately.
  */
 export function applyBrandTheme(): void {
   const root = document.documentElement;
   const { theme, brand } = siteConfig;
+
+  root.dir = 'rtl';
+  root.lang = 'ar';
 
   root.style.setProperty('--color-brand-primary', theme.primary);
   root.style.setProperty('--color-brand-primary-hover', theme.primaryHover);
@@ -22,7 +25,7 @@ export function applyBrandTheme(): void {
   root.style.setProperty('--color-brand-whatsapp', theme.whatsapp);
   root.style.setProperty('--color-brand-whatsapp-hover', theme.whatsappHover);
 
-  document.title = `${brand.name} — ${brand.tagline}`;
+  document.title = `${brand.name} — ${brand.englishName}`;
 
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) {

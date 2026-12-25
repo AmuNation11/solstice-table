@@ -21,8 +21,8 @@ export function OrderDrawer({
   onRemoveEntry,
   onClearCart,
 }: OrderDrawerProps) {
-  const [mode, setMode] = useState<'Pickup' | 'Delivery' | 'Dine-In'>(
-    siteConfig.contact.orderModes[0] ?? 'Pickup'
+  const [mode, setMode] = useState<'استلام من الفرع' | 'توصيل' | 'حجز طاولة'>(
+    siteConfig.contact.orderModes[0] ?? 'استلام من الفرع'
   );
   const [customerName, setCustomerName] = useState('');
   const [detail, setDetail] = useState('');
@@ -56,11 +56,11 @@ export function OrderDrawer({
   });
 
   const detailPlaceholder =
-    mode === 'Delivery'
-      ? 'Street address & apartment number'
-      : mode === 'Dine-In'
-        ? 'Preferred time & party size (e.g., 10:30 AM, 2 guests)'
-        : 'Desired pickup time (e.g., In 20 mins)';
+    mode === 'توصيل'
+      ? 'الحي، اسم الشارع ورقم المبنى في الرياض'
+      : mode === 'حجز طاولة'
+        ? 'الوقت المفضل وعدد الأشخاص (مثال: 8:30 مساءً، 4 أشخاص)'
+        : 'وقت الاستلام المتوقع (مثال: خلال 25 دقيقة)';
 
   return (
     <div
@@ -68,7 +68,7 @@ export function OrderDrawer({
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label="Your order bag"
+      aria-label="سلة الطلبات"
     >
       <div
         className="w-full max-w-md h-full bg-[var(--color-brand-surface)] shadow-2xl flex flex-col animate-drawer-in"
@@ -78,8 +78,8 @@ export function OrderDrawer({
         <div className="px-5 py-4 border-b border-[var(--color-brand-border)] flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <ShoppingBag className="w-5 h-5 text-[var(--color-brand-primary)]" />
-            <h2 className="font-display text-xl font-semibold text-[var(--color-brand-text)]">
-              Your Order
+            <h2 className="font-display text-xl font-bold text-[var(--color-brand-text)]">
+              طلبك الحالي
             </h2>
             {totalItems > 0 && (
               <span className="px-2 py-0.5 rounded-full bg-[var(--color-brand-surface-alt)] text-xs font-bold text-[var(--color-brand-primary)]">
@@ -94,13 +94,13 @@ export function OrderDrawer({
                 onClick={onClearCart}
                 className="text-xs font-semibold text-[var(--color-brand-text-muted)] hover:text-red-600 px-2 py-1 rounded-lg cursor-pointer"
               >
-                Clear
+                مسح الكل
               </button>
             )}
             <button
               type="button"
               onClick={onClose}
-              aria-label="Close order drawer"
+              aria-label="إغلاق سلة الطلب"
               className="w-9 h-9 rounded-full hover:bg-[var(--color-brand-surface-alt)] flex items-center justify-center cursor-pointer"
             >
               <X className="w-4 h-4" />
@@ -114,18 +114,18 @@ export function OrderDrawer({
             <div className="w-16 h-16 rounded-full bg-[var(--color-brand-surface-alt)] text-[var(--color-brand-primary)] flex items-center justify-center mb-4">
               <ShoppingBag className="w-7 h-7" />
             </div>
-            <h3 className="font-display text-2xl font-semibold text-[var(--color-brand-text)]">
-              Your bag is empty
+            <h3 className="font-display text-2xl font-bold text-[var(--color-brand-text)]">
+              سلتك فارغة حالياً
             </h3>
             <p className="mt-2 text-sm text-[var(--color-brand-text-muted)] max-w-xs">
-              Explore our menu and add your favorites to send an instant order via WhatsApp.
+              تصفح المنيو وأضف أطباقك البحرية المفضلة لإرسال الطلب فوراً عبر الواتساب.
             </p>
             <a
               href="#menu"
               onClick={onClose}
               className="mt-6 inline-flex items-center justify-center h-11 px-6 rounded-full bg-[var(--color-brand-primary)] text-[var(--color-brand-primary-fg)] text-sm font-bold"
             >
-              Browse the Menu
+              تصفح المنيو
             </a>
           </div>
         ) : (
@@ -151,7 +151,7 @@ export function OrderDrawer({
                         <button
                           type="button"
                           onClick={() => onRemoveEntry(entry.key)}
-                          aria-label={`Remove ${entry.item.name}`}
+                          aria-label={`حذف ${entry.item.name}`}
                           className="text-[var(--color-brand-text-muted)] hover:text-red-600 p-0.5 cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -165,7 +165,7 @@ export function OrderDrawer({
                       )}
                       {entry.note && (
                         <p className="text-[11px] italic text-[var(--color-brand-accent)] mt-0.5">
-                          “{entry.note}”
+                          «{entry.note}»
                         </p>
                       )}
 
@@ -177,7 +177,7 @@ export function OrderDrawer({
                           <button
                             type="button"
                             onClick={() => onUpdateQuantity(entry.key, -1)}
-                            aria-label="Decrease item quantity"
+                            aria-label="إنقاص الكمية"
                             className="w-7 h-7 rounded-full hover:bg-[var(--color-brand-surface-alt)] flex items-center justify-center cursor-pointer"
                           >
                             <Minus className="w-3 h-3" />
@@ -188,7 +188,7 @@ export function OrderDrawer({
                           <button
                             type="button"
                             onClick={() => onUpdateQuantity(entry.key, 1)}
-                            aria-label="Increase item quantity"
+                            aria-label="زيادة الكمية"
                             className="w-7 h-7 rounded-full hover:bg-[var(--color-brand-surface-alt)] flex items-center justify-center cursor-pointer"
                           >
                             <Plus className="w-3 h-3" />
@@ -202,8 +202,8 @@ export function OrderDrawer({
 
               {/* Fulfillment Mode */}
               <div className="pt-4 border-t border-[var(--color-brand-border)] space-y-3">
-                <p className="text-xs font-bold uppercase tracking-wider text-[var(--color-brand-text-muted)]">
-                  Fulfillment
+                <p className="text-xs font-bold text-[var(--color-brand-text-muted)]">
+                  طريقة الاستلام / الحجز
                 </p>
                 <div className="grid grid-cols-3 gap-1.5 p-1 rounded-full bg-[var(--color-brand-surface-alt)]">
                   {siteConfig.contact.orderModes.map((opt) => (
@@ -227,7 +227,7 @@ export function OrderDrawer({
                     type="text"
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
-                    placeholder="Your name"
+                    placeholder="الاسم الكريم"
                     className="w-full h-11 px-3.5 rounded-xl border border-[var(--color-brand-border)] bg-[var(--color-brand-bg)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-brand-primary)]/20 focus:border-[var(--color-brand-primary)]"
                   />
                   <input
@@ -241,7 +241,7 @@ export function OrderDrawer({
                     rows={2}
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
-                    placeholder="Any order notes or cutlery requests (optional)"
+                    placeholder="ملاحظات إضافية أو طلب جلسة عائلات (اختياري)"
                     className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--color-brand-border)] bg-[var(--color-brand-bg)] text-sm resize-none focus:outline-none focus:ring-2 focus:ring-[var(--color-brand-primary)]/20 focus:border-[var(--color-brand-primary)]"
                   />
                 </div>
@@ -252,9 +252,9 @@ export function OrderDrawer({
             <div className="p-5 border-t border-[var(--color-brand-border)] bg-[var(--color-brand-surface)] space-y-3">
               <div className="flex items-center justify-between text-sm">
                 <span className="text-[var(--color-brand-text-muted)] font-medium">
-                  Estimated Subtotal
+                  الإجمالي التقديري
                 </span>
-                <span className="text-xl font-extrabold text-[var(--color-brand-text)]">
+                <span className="text-xl font-extrabold text-[var(--color-brand-primary)]">
                   {formatPrice(subtotal)}
                 </span>
               </div>
@@ -265,10 +265,10 @@ export function OrderDrawer({
                 className="w-full inline-flex items-center justify-center gap-2.5 h-13 rounded-full bg-[var(--color-brand-whatsapp)] hover:bg-[var(--color-brand-whatsapp-hover)] text-white text-sm sm:text-base font-bold shadow-md transition-colors"
               >
                 <WhatsAppIcon className="w-5 h-5" />
-                Send Order on WhatsApp
+                إرسال الطلب عبر الواتساب
               </a>
               <p className="text-[11px] text-center text-[var(--color-brand-text-muted)]">
-                Pay on {mode.toLowerCase()} or via link sent in WhatsApp chat. No extra fees.
+                الدفع عند الاستلام أو عبر رابط مدى / Apple Pay في محادثة الواتساب.
               </p>
             </div>
           </>

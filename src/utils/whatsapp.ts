@@ -27,23 +27,28 @@ export function buildQuickBookingUrl(customText?: string): string {
 
 export function buildOrderWhatsAppUrl(params: {
   entries: CartEntry[];
-  mode: 'Pickup' | 'Delivery' | 'Dine-In';
+  mode: 'استلام من الفرع' | 'توصيل' | 'حجز طاولة';
   customerName: string;
-  detail: string; // time, address, or table note
+  detail: string;
   notes: string;
 }): string {
   const { entries, mode, customerName, detail, notes } = params;
   const lines: string[] = [];
 
   lines.push(`*${siteConfig.contact.orderHeading}*`);
-  lines.push(`Mode: ${mode}`);
-  if (customerName.trim()) lines.push(`Name: ${customerName.trim()}`);
+  lines.push(`نوع الطلب: ${mode}`);
+  if (customerName.trim()) lines.push(`الاسم: ${customerName.trim()}`);
   if (detail.trim()) {
-    const label = mode === 'Delivery' ? 'Address' : mode === 'Dine-In' ? 'Table / Time' : 'Pickup Time';
+    const label =
+      mode === 'توصيل'
+        ? 'العنوان في الرياض'
+        : mode === 'حجز طاولة'
+          ? 'موعد الحجز وعدد الأشخاص'
+          : 'وقت الاستلام';
     lines.push(`${label}: ${detail.trim()}`);
   }
   lines.push('');
-  lines.push('*Items:*');
+  lines.push('*الأصناف:*');
 
   let subtotal = 0;
   entries.forEach((entry) => {
@@ -51,20 +56,20 @@ export function buildOrderWhatsAppUrl(params: {
     subtotal += lineTotal;
     lines.push(`• ${entry.quantity}× ${entry.item.name} — ${formatPrice(lineTotal)}`);
     if (entry.selectedOptions.length > 0) {
-      lines.push(`   _${entry.selectedOptions.map((o) => o.label).join(', ')}_`);
+      lines.push(`   _${entry.selectedOptions.map((o) => o.label).join('، ')}_`);
     }
     if (entry.note?.trim()) {
-      lines.push(`   Note: "${entry.note.trim()}"`);
+      lines.push(`   ملاحظة: "${entry.note.trim()}"`);
     }
   });
 
   lines.push('');
-  lines.push(`*Estimated Total: ${formatPrice(subtotal)}*`);
+  lines.push(`*الإجمالي التقديري: ${formatPrice(subtotal)}*`);
   if (notes.trim()) {
-    lines.push(`Notes: ${notes.trim()}`);
+    lines.push(`ملاحظات إضافية: ${notes.trim()}`);
   }
   lines.push('');
-  lines.push('Please confirm availability & preparation time. Thank you!');
+  lines.push('يرجى تأكيد الطلب ووقت التجهيز. شكراً لكم!');
 
   return buildWhatsAppUrl(lines.join('\n'));
 }

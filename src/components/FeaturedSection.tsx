@@ -16,19 +16,19 @@ export function FeaturedSection({ onSelectItem, onQuickAdd }: FeaturedSectionPro
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7 sm:mb-9">
           <div>
-            <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-[var(--color-brand-accent)] mb-2">
+            <p className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--color-brand-accent)] mb-2">
               <Sparkles className="w-3.5 h-3.5" />
-              Signature Picks
+              مختارات الشيف
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--color-brand-text)]">
-              Most-loved plates this week
+            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--color-brand-text)]">
+              الأطباق البحرية الأكثر طلباً
             </h2>
           </div>
           <a
             href="#menu"
-            className="text-sm font-semibold text-[var(--color-brand-primary)] hover:text-[var(--color-brand-accent)] transition-colors self-start sm:self-auto"
+            className="text-sm font-bold text-[var(--color-brand-primary)] hover:text-[var(--color-brand-accent)] transition-colors self-start sm:self-auto"
           >
-            View full menu ({siteConfig.items.length}) →
+            عرض المنيو الكامل ({siteConfig.items.length}) ←
           </a>
         </div>
 
@@ -49,13 +49,13 @@ export function FeaturedSection({ onSelectItem, onQuickAdd }: FeaturedSectionPro
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 {item.badge && (
-                  <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[var(--color-brand-surface)]/95 backdrop-blur-sm text-[11px] font-bold text-[var(--color-brand-primary)] shadow-sm">
+                  <span className="absolute top-3 right-3 px-3 py-1 rounded-full bg-[var(--color-brand-surface)]/95 backdrop-blur-sm text-[11px] font-bold text-[var(--color-brand-primary)] shadow-sm">
                     {item.badge}
                   </span>
                 )}
                 {item.compareAtPrice && (
-                  <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[var(--color-brand-accent)] text-white text-[11px] font-bold shadow-sm">
-                    Save {formatPrice(item.compareAtPrice - item.price)}
+                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[var(--color-brand-accent)] text-white text-[11px] font-bold shadow-sm">
+                    وفّر {formatPrice(item.compareAtPrice - item.price)}
                   </span>
                 )}
               </div>
@@ -63,7 +63,7 @@ export function FeaturedSection({ onSelectItem, onQuickAdd }: FeaturedSectionPro
               {/* Body */}
               <div className="p-5 flex flex-col flex-1">
                 <div className="flex items-start justify-between gap-3">
-                  <h3 className="font-display text-xl font-semibold text-[var(--color-brand-text)] leading-snug group-hover:text-[var(--color-brand-primary)] transition-colors">
+                  <h3 className="font-display text-xl font-bold text-[var(--color-brand-text)] leading-snug group-hover:text-[var(--color-brand-primary)] transition-colors">
                     {item.name}
                   </h3>
                 </div>
@@ -75,7 +75,7 @@ export function FeaturedSection({ onSelectItem, onQuickAdd }: FeaturedSectionPro
                 <div className="mt-5 pt-4 border-t border-[var(--color-brand-border)]/70 flex items-center justify-between gap-3">
                   <div>
                     <div className="flex items-baseline gap-2">
-                      <span className="text-lg font-extrabold text-[var(--color-brand-text)]">
+                      <span className="text-lg font-extrabold text-[var(--color-brand-primary)]">
                         {formatPrice(item.price)}
                       </span>
                       {item.compareAtPrice && (
@@ -104,8 +104,8 @@ export function FeaturedSection({ onSelectItem, onQuickAdd }: FeaturedSectionPro
                     }}
                     className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-[var(--color-brand-primary)] hover:bg-[var(--color-brand-primary-hover)] text-[var(--color-brand-primary-fg)] text-xs font-bold transition-colors cursor-pointer shrink-0"
                   >
-                    <Plus className="w-3.5 h-3.5" />
-                    {item.optionGroups && item.optionGroups.length > 0 ? 'Customize' : 'Add'}
+                    <Plus className="w-3.5 h-3.5 text-[var(--color-brand-accent)]" />
+                    {item.optionGroups && item.optionGroups.length > 0 ? 'تخصيص' : 'أضف'}
                   </button>
                 </div>
               </div>
